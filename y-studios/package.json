@@ -1,0 +1,13 @@
+{
+  "name": "y-studios-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "y-studios storefront: shop, lock/waitlist mode, checkout, order emails, admin.",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  }
+}

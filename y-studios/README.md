@@ -1,0 +1,71 @@
+# y-studios store
+
+The y-studios shop: storefront, lock/waitlist mode, bag, checkout, order emails and an admin.
+Plain Node.js with **no dependencies** (nothing to `npm install`), data in one SQLite file.
+
+## Run it
+
+```
+cd y-studios
+npm start          # needs Node 22.13+
+```
+
+Shop: http://localhost:3000 · Admin: http://localhost:3000/admin (password `admin` until you set `ADMIN_PASSWORD`).
+The shop starts **closed**. The default shop password is `delusional`.
+
+`npm test` runs the end-to-end checks (lock, waitlist, bag, checkout, stock, emails, admin).
+
+## What is in it
+
+| | |
+|---|---|
+| Lock mode | One button in `/admin` closes or opens the shop instantly. Closed = visitors only see the waitlist page; product pages, photos, bag and checkout are blocked on the server, not just hidden. |
+| Waitlist | Email signup on the lock screen, the footer and sold-out sizes. Welcome email, unsubscribe link, CSV export. |
+| Early access | "Send password to the list" emails the current password plus a one-tap entry link. Nobody is emailed twice. Changing the password locks out everyone who had the old one. |
+| Drop date | Optional opening date and time on the lock screen with a countdown. |
+| Shop | Home, product pages (sizes, size guide, low-stock and sold-out states), bag drawer, checkout, order status page, policy pages. |
+| Orders | Cash on delivery works now. Stock is taken inside the same database transaction as the order, so the last piece cannot be sold twice. |
+| Emails | Customer: thank-you + summary, shipped, cancelled. You: new-order alert with address and phone. All are stored in `/admin/emails` and can be re-sent. |
+| Admin | Orders (status, tracking, CSV), waitlist, products (price, copy, stock, photos), shipping fees, announcement bar. |
+
+## Before you go live
+
+1. **Replace the placeholders** in `/admin/products`: prices (249 / 149 / 119 SAR), stock (20 each), descriptions, the shirt's size guide (currently dashes) and photos.
+2. **Read the policy pages** (shipping, returns, privacy, terms). They are sensible defaults written in `src/views/shop.js` (`PAGES`), not legal advice. The 7-day return window and delivery times are assumptions: change them to what you will actually do.
+3. **Set `ADMIN_PASSWORD`** and change the shop password in `/admin`.
+4. **Turn on email**: create a free [Resend](https://resend.com) account, verify your domain, set `RESEND_API_KEY` and `EMAIL_FROM`. Until then emails are stored in `/admin/emails` but not delivered. Resend's free plan has a daily sending cap, so check it before emailing a large waitlist.
+5. Add your email in `/admin/settings` so new-order alerts reach you.
+
+## Hosting
+
+This is a server with a database file, so it needs a host with a **persistent disk** (Railway, Render, Fly.io, or any VPS). It will not run on GitHub Pages, and on hosts without a disk (Vercel, Netlify) orders would be lost on every restart.
+
+- Deploy this folder (a `Dockerfile` is included).
+- Mount a volume and point `DATA_DIR` at it. The database (`store.db`) and uploaded photos live there. **Back that folder up**: it holds your orders.
+- Set the variables from `.env.example`.
+
+## Connecting a payment gateway
+
+Checkout already has a disabled "card / apple pay / mada" option. To turn it on, set `PAYMENT_PROVIDER` and fill in the two functions in `src/payments.js`:
+
+- `createCardPayment(order)` creates a hosted payment at your gateway (Moyasar, Tap, Stripe...) and returns its URL.
+- `parseWebhook(headers, rawBody)` verifies the gateway's signature and says which order was paid.
+
+Everything around them is done: the order is saved as "pending", the customer is redirected, `POST /webhooks/payment` marks it paid and only then sends the confirmation emails. These two functions are not written because they cannot be tested without your gateway account.
+
+## The typeface
+
+Delusional only existed as a specimen image, so `tools/build_font.py` traces `brand/typeface-specimen.jpg` into `public/fonts/delusional.woff2`. It covers a–z, A–Z, 0–9 and basic punctuation. If you have the original font file, replace the `.woff2` with it.
+
+## Layout
+
+```
+server.js          routes, lock, security checks
+src/db.js          tables, settings, the three seeded products
+src/orders.js      bag, checkout validation, orders, stock, waitlist
+src/email.js       sending + log     src/emails.js   the email designs
+src/payments.js    cash on delivery + the gateway seam
+src/views/         pages (shop.js) and admin (admin.js)
+public/            css, js, font, logo
+test/              end-to-end tests
+```
