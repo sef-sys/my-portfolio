@@ -1,8 +1,19 @@
 // Cloudflare entry point. Data lives in D1 (SQLite), photos in Workers KV, and the
-// files in public/ are served by Cloudflare directly. The shop itself is src/app.js.
+// files in public/ are packed into the worker (tools/bundle-assets.js). The shop itself is src/app.js.
 import config from './src/config.js';
 import store from './src/db.js';
 import app from './src/app.js';
+import files from './src/assets.generated.js';
+
+// fonts, styles, scripts and logo, decoded once per worker start
+const assets = new Map();
+function asset(pathname, versioned) {
+  const f = files[pathname];
+  if (!f) return null;
+  if (!assets.has(pathname)) assets.set(pathname, Uint8Array.from(atob(f[1]), (c) => c.charCodeAt(0)));
+  return new Response(assets.get(pathname), { headers: { 'Content-Type': f[0], 'X-Content-Type-Options': 'nosniff',
+    'Cache-Control': versioned ? 'public, max-age=31536000, immutable' : 'public, max-age=3600' } });
+}
 
 let wired = null;
 function wire(env, origin) {
@@ -27,6 +38,8 @@ function wire(env, origin) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method === 'GET' || request.method === 'HEAD') { const a = asset(url.pathname, url.searchParams.has('v')); if (a) return a; }
     try { wire(env, new URL(request.url).origin); } catch (e) {
       return new Response(`y-studios is not configured yet: ${e.message}.`, { status: 503 });
     }
