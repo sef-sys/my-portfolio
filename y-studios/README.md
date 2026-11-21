@@ -1,7 +1,7 @@
 # y-studios store
 
 The y-studios shop: storefront, lock/waitlist mode, bag, checkout, order emails and an admin.
-Plain Node.js with **no dependencies** (nothing to `npm install`), data in one SQLite file.
+Plain JavaScript with **no runtime dependencies**. Runs on Cloudflare's free plan or on any Node server.
 
 ## Run it
 
@@ -24,7 +24,7 @@ The shop starts **closed**. The default shop password is `delusional`.
 | Early access | "Send password to the list" emails the current password plus a one-tap entry link. Nobody is emailed twice. Changing the password locks out everyone who had the old one. |
 | Drop date | Optional opening date and time on the lock screen with a countdown. |
 | Shop | Home, product pages (sizes, size guide, low-stock and sold-out states), bag drawer, checkout, order status page, policy pages. |
-| Orders | Cash on delivery works now. Stock is taken inside the same database transaction as the order, so the last piece cannot be sold twice. |
+| Orders | Cash on delivery works now. Stock is taken in the same atomic database write as the order, so the last piece cannot be sold twice. |
 | Emails | Customer: thank-you + summary, shipped, cancelled. You: new-order alert with address and phone. All are stored in `/admin/emails` and can be re-sent. |
 | Admin | Orders (status, tracking, CSV), waitlist, products (price, copy, stock, photos), shipping fees, announcement bar. |
 
@@ -38,11 +38,19 @@ The shop starts **closed**. The default shop password is `delusional`.
 
 ## Hosting
 
-This is a server with a database file, so it needs a host with a **persistent disk** (Railway, Render, Fly.io, or any VPS). It will not run on GitHub Pages, and on hosts without a disk (Vercel, Netlify) orders would be lost on every restart.
+The shop runs in two places from the same code (`src/app.js`):
 
-- Deploy this folder (a `Dockerfile` is included).
-- Mount a volume and point `DATA_DIR` at it. The database (`store.db`) and uploaded photos live there. **Back that folder up**: it holds your orders.
-- Set the variables from `.env.example`.
+**Cloudflare (free, recommended).** `worker.js` + `wrangler.jsonc`. Orders live in a D1 database, photos in Workers KV, and nothing sleeps or gets wiped. Free-plan limits that matter: 100,000 requests a day, and the waitlist mailing goes out 500 people per button press.
+
+```
+npx wrangler deploy                      # first run creates the database and photo store
+npx wrangler secret put ADMIN_PASSWORD   # your /admin login. the shop refuses to start without it
+npx wrangler secret put RESEND_API_KEY   # when you are ready to send email
+```
+
+Other settings (`OWNER_EMAIL`, `EMAIL_FROM`, `SITE_URL`, `INSTAGRAM_URL`) can be added the same way or in the Cloudflare dashboard under the worker's Settings → Variables. Back up orders any time with `npx wrangler d1 export y-studios --remote --output backup.sql`, or the CSV export in `/admin/orders`.
+
+**Any server with a disk.** `npm start` (or the `Dockerfile`). Data is a SQLite file plus a photo folder under `DATA_DIR`, which must be on a persistent volume. Free tiers that wipe the disk or sleep (Render free, for example) are not suitable: you would lose orders.
 
 ## Connecting a payment gateway
 
@@ -60,7 +68,9 @@ Delusional only existed as a specimen image, so `tools/build_font.py` traces `br
 ## Layout
 
 ```
-server.js          routes, lock, security checks
+src/app.js         every route, the lock, security checks
+server.js          Node entry point (SQLite file, photos on disk)
+worker.js          Cloudflare entry point (D1, KV)
 src/db.js          tables, settings, the three seeded products
 src/orders.js      bag, checkout validation, orders, stock, waitlist
 src/email.js       sending + log     src/emails.js   the email designs

@@ -1,27 +1,29 @@
 'use strict';
 const config = require('./config');
 const store = require('./db');
-const { db, tx, setting, setSetting } = store;
+const { q, setting } = store;
 const { token, isEmail, clean } = require('./util');
 const mail = require('./email');
 const templates = require('./emails');
+const payments = require('./payments');
 
 const MAX_QTY = 10;
 
-// Cart lives in a cookie as [[variantId, qty], ...]. It is re-validated against the
-// database on every read, so prices and stock can never be tampered with client-side.
-function loadCart(rawCookie) {
+// The bag lives in a cookie as [[variantId, qty], ...]. It is rebuilt from the database on
+// every request, so prices and stock can never be tampered with in the browser.
+function loadCart(rawCookie, products) {
   let pairs = [];
   try { pairs = JSON.parse(rawCookie || '[]'); } catch { /* ignore */ }
   const lines = [];
   for (const pair of Array.isArray(pairs) ? pairs.slice(0, 20) : []) {
-    const v = store.variant(Number(pair?.[0]));
-    const qty = Math.min(MAX_QTY, Math.floor(Number(pair?.[1])), v ? v.stock : 0);
-    if (!v || !v.active || !(qty > 0)) continue;
-    lines.push({ variantId: v.id, slug: v.slug, name: v.product_name, variant: v.label, price: v.price, qty, stock: v.stock,
-      image: store.productImages(v.slug)[0] || null });
+    const hit = store.findVariant(products, Number(pair?.[0]));
+    if (!hit || !hit.p.active) continue;
+    const { v, p } = hit;
+    const qty = Math.min(MAX_QTY, Math.floor(Number(pair?.[1])), v.stock);
+    if (!(qty > 0)) continue;
+    lines.push({ variantId: v.id, slug: p.slug, name: p.name, variant: v.label, price: p.price, qty, stock: v.stock, image: p.images[0] || null });
   }
-  return summarize(lines);
+  return { ...summarize(lines), products };
 }
 function summarize(lines, paymentMethod = 'cod') {
   const subtotal = lines.reduce((n, l) => n + l.price * l.qty, 0);
@@ -37,7 +39,7 @@ function setQty(cart, variantId, qty, add = false) {
   const pairs = cart.lines.map((l) => [l.variantId, l.qty]);
   const hit = pairs.find((p) => p[0] === variantId);
   if (hit) hit[1] = add ? hit[1] + qty : qty; else pairs.push([variantId, qty]);
-  return loadCart(JSON.stringify(pairs));
+  return loadCart(JSON.stringify(pairs), cart.products);
 }
 
 function validateCheckout(body) {
@@ -55,45 +57,48 @@ function validateCheckout(body) {
   if (!countries.includes(f.country)) errors.country = 'we do not ship there yet.';
   if (!f.city) errors.city = 'enter your city.';
   if (f.line1.length < 4) errors.line1 = 'enter your street and building.';
-  const method = require('./payments').methods().find((m) => m.id === f.payment);
+  const method = payments.methods().find((m) => m.id === f.payment);
   if (!method || !method.enabled) errors.payment = 'choose a payment method.';
   return { fields: f, errors, ok: Object.keys(errors).length === 0 };
 }
 
 class StockError extends Error {}
 
-// Creates the order and takes stock in one transaction, so two people can never buy the last piece.
-function createOrder(cart, f) {
+// Takes the stock, writes the order and advances the order number in ONE atomic batch.
+// If any piece is no longer available the stock CHECK fails and nothing is written,
+// so two people can never buy the last piece.
+async function createOrder(cart, f) {
   const totals = summarize(cart.lines, f.payment);
-  const order = tx(() => {
-    for (const l of cart.lines) {
-      const r = db.prepare('UPDATE variants SET stock = stock - ? WHERE id = ? AND stock >= ?').run(l.qty, l.variantId, l.qty);
-      if (r.changes !== 1) throw new StockError(`${l.name}${l.variant !== 'one size' ? ` (${l.variant})` : ''} just sold out or has fewer left than you asked for.`);
-    }
-    const n = Number(setting('next_order'));
-    setSetting('next_order', n + 1);
-    const o = {
-      number: `YS-${n}`, token: token(), created_at: new Date().toISOString(), status: 'new',
-      payment_method: f.payment, payment_status: 'pending', email: f.email, phone: f.phone, name: f.name,
-      address: JSON.stringify({ line1: f.line1, district: f.district, city: f.city, postal: f.postal, country: f.country }),
-      items: JSON.stringify(cart.lines.map((l) => ({ variantId: l.variantId, slug: l.slug, name: l.name, variant: l.variant, price: l.price, qty: l.qty }))),
-      subtotal: totals.subtotal, shipping: totals.shipping, cod_fee: totals.codFee, total: totals.total, note: f.note,
-    };
-    const cols = Object.keys(o);
-    const { lastInsertRowid } = db.prepare(`INSERT INTO orders (${cols.join(',')}) VALUES (${cols.map(() => '?').join(',')})`).run(...Object.values(o));
-    return getOrder(Number(lastInsertRowid));
-  });
-  if (f.subscribe) joinWaitlist(f.email, 'checkout', false);
+  const o = {
+    token: token(), created_at: new Date().toISOString(), status: 'new',
+    payment_method: f.payment, payment_status: 'pending', email: f.email, phone: f.phone, name: f.name,
+    address: JSON.stringify({ line1: f.line1, district: f.district, city: f.city, postal: f.postal, country: f.country }),
+    items: JSON.stringify(cart.lines.map((l) => ({ variantId: l.variantId, slug: l.slug, name: l.name, variant: l.variant, price: l.price, qty: l.qty }))),
+    subtotal: totals.subtotal, shipping: totals.shipping, cod_fee: totals.codFee, total: totals.total, note: f.note,
+  };
+  const cols = Object.keys(o);
+  try {
+    await q.batch([
+      ...cart.lines.map((l) => ['UPDATE variants SET stock = stock - ? WHERE id = ?', [l.qty, l.variantId]]),
+      [`INSERT INTO orders (number, ${cols.join(',')}) VALUES ('YS-' || (SELECT value FROM settings WHERE key = 'next_order'), ${cols.map(() => '?').join(',')})`, Object.values(o)],
+      ["UPDATE settings SET value = CAST(value AS INTEGER) + 1 WHERE key = 'next_order'", []],
+    ]);
+  } catch (e) {
+    if (/constraint/i.test(String(e && e.message))) throw new StockError('something in your bag just sold out, or there are fewer left than you asked for.');
+    throw e;
+  }
+  const order = await getOrderByToken(o.token);
+  if (f.subscribe) await joinWaitlist(f.email, 'checkout', false);
   // COD orders are confirmed immediately; card orders send their emails once the gateway says "paid".
-  if (order.payment_method === 'cod') sendOrderEmails(order);
+  if (order.payment_method === 'cod') await sendOrderEmails(order);
   return order;
 }
 
 function sendOrderEmails(order) {
-  const c = templates.orderConfirmation(order);
-  mail.send({ to: order.email, kind: 'order-confirmation', ...c });
+  const list = [{ to: order.email, kind: 'order-confirmation', ...templates.orderConfirmation(order) }];
   const owner = setting('owner_email') || config.ownerEmail;
-  if (owner) mail.send({ to: owner, kind: 'owner-new-order', ...templates.ownerNewOrder(order) });
+  if (owner) list.push({ to: owner, kind: 'owner-new-order', ...templates.ownerNewOrder(order) });
+  return mail.send(list);
 }
 
 function parseOrder(o) {
@@ -101,62 +106,77 @@ function parseOrder(o) {
   o.address = JSON.parse(o.address); o.items = JSON.parse(o.items);
   return o;
 }
-const getOrder = (id) => parseOrder(db.prepare('SELECT * FROM orders WHERE id = ?').get(id));
-const getOrderByToken = (t) => parseOrder(db.prepare('SELECT * FROM orders WHERE token = ?').get(t));
-const getOrderByNumber = (n) => parseOrder(db.prepare('SELECT * FROM orders WHERE number = ?').get(n));
-const listOrders = () => db.prepare('SELECT * FROM orders ORDER BY id DESC LIMIT 500').all().map(parseOrder);
+const getOrder = async (id) => parseOrder(await q.get('SELECT * FROM orders WHERE id = ?', [id]));
+const getOrderByToken = async (t) => parseOrder(await q.get('SELECT * FROM orders WHERE token = ?', [String(t)]));
+const getOrderByNumber = async (n) => parseOrder(await q.get('SELECT * FROM orders WHERE number = ?', [String(n)]));
+const listOrders = async () => (await q.all('SELECT * FROM orders ORDER BY id DESC LIMIT 500')).map(parseOrder);
 
 const STATUSES = ['new', 'confirmed', 'shipped', 'delivered', 'cancelled'];
-function setStatus(id, status, tracking) {
-  const o = getOrder(id);
+async function setStatus(id, status, tracking) {
+  const o = await getOrder(id);
   if (!o || !STATUSES.includes(status)) return null;
-  tx(() => {
-    if (status === 'cancelled' && o.status !== 'cancelled') for (const i of o.items) db.prepare('UPDATE variants SET stock = stock + ? WHERE id = ?').run(i.qty, i.variantId);
-    if (o.status === 'cancelled' && status !== 'cancelled') for (const i of o.items) db.prepare('UPDATE variants SET stock = stock - ? WHERE id = ?').run(i.qty, i.variantId);
-    db.prepare('UPDATE orders SET status = ?, tracking = ? WHERE id = ?').run(status, clean(tracking ?? o.tracking, 120), id);
-    if (status === 'delivered' && o.payment_method === 'cod') db.prepare("UPDATE orders SET payment_status = 'paid' WHERE id = ?").run(id);
-  });
-  const updated = getOrder(id);
-  if (status !== o.status && status === 'shipped') mail.send({ to: o.email, kind: 'shipped', ...templates.shipped(updated) });
-  if (status !== o.status && status === 'cancelled') mail.send({ to: o.email, kind: 'cancelled', ...templates.cancelled(updated) });
+  const stock = [];
+  if (status === 'cancelled' && o.status !== 'cancelled') for (const i of o.items) stock.push(['UPDATE variants SET stock = stock + ? WHERE id = ?', [i.qty, i.variantId]]);
+  if (o.status === 'cancelled' && status !== 'cancelled') for (const i of o.items) stock.push(['UPDATE variants SET stock = stock - ? WHERE id = ?', [i.qty, i.variantId]]);
+  const paid = status === 'delivered' && o.payment_method === 'cod' ? 'paid' : o.payment_status;
+  try {
+    await q.batch([...stock, ['UPDATE orders SET status = ?, tracking = ?, payment_status = ? WHERE id = ?', [status, clean(tracking ?? o.tracking, 120), paid, id]]]);
+  } catch (e) {
+    if (/constraint/i.test(String(e && e.message))) return { ...o, error: 'cannot reopen this order: the stock has been sold since it was cancelled.' };
+    throw e;
+  }
+  const updated = await getOrder(id);
+  if (status !== o.status && status === 'shipped') await mail.send([{ to: o.email, kind: 'shipped', ...templates.shipped(updated) }]);
+  if (status !== o.status && status === 'cancelled') await mail.send([{ to: o.email, kind: 'cancelled', ...templates.cancelled(updated) }]);
   return updated;
 }
-function markPaid(number, ref) {
-  const o = getOrderByNumber(number);
+async function markPaid(number, ref) {
+  const o = await getOrderByNumber(number);
   if (!o || o.payment_status === 'paid') return o;
-  db.prepare("UPDATE orders SET payment_status = 'paid', payment_ref = ?, status = 'confirmed' WHERE id = ?").run(ref || null, o.id);
-  const updated = getOrder(o.id);
-  sendOrderEmails(updated);
+  await q.run("UPDATE orders SET payment_status = 'paid', payment_ref = ?, status = 'confirmed' WHERE id = ?", [ref || null, o.id]);
+  const updated = await getOrder(o.id);
+  await sendOrderEmails(updated);
   return updated;
 }
 
 // ---------- waitlist ----------
-function joinWaitlist(email, source = 'lock', welcome = true) {
+async function joinWaitlist(email, source = 'lock', welcome = true) {
   email = clean(email, 254).toLowerCase();
   if (!isEmail(email)) return { ok: false };
-  const existing = db.prepare('SELECT * FROM waitlist WHERE email = ?').get(email);
+  const existing = await q.get('SELECT * FROM waitlist WHERE email = ?', [email]);
   if (existing) {
-    if (existing.unsubscribed_at) db.prepare('UPDATE waitlist SET unsubscribed_at = NULL WHERE id = ?').run(existing.id);
+    if (existing.unsubscribed_at) await q.run('UPDATE waitlist SET unsubscribed_at = NULL WHERE id = ?', [existing.id]);
     return { ok: true, already: !existing.unsubscribed_at };
   }
-  const w = { email, source: clean(source, 40), token: token(), created_at: new Date().toISOString() };
-  db.prepare('INSERT INTO waitlist (email, source, token, created_at) VALUES (?,?,?,?)').run(w.email, w.source, w.token, w.created_at);
-  if (welcome) mail.send({ to: email, kind: 'waitlist-welcome', ...templates.waitlistWelcome(w) });
+  const w = { email, source: clean(source, 60), token: token(), created_at: new Date().toISOString() };
+  await q.run('INSERT OR IGNORE INTO waitlist (email, source, token, created_at) VALUES (?,?,?,?)', [w.email, w.source, w.token, w.created_at]);
+  if (welcome) await mail.send([{ to: email, kind: 'waitlist-welcome', ...templates.waitlistWelcome(w) }]);
   return { ok: true, already: false };
 }
-const listWaitlist = () => db.prepare('SELECT * FROM waitlist ORDER BY id DESC').all();
-function unsubscribe(t) {
-  return db.prepare('UPDATE waitlist SET unsubscribed_at = ? WHERE token = ? AND unsubscribed_at IS NULL').run(new Date().toISOString(), String(t)).changes > 0;
+const listWaitlist = () => q.all('SELECT * FROM waitlist ORDER BY id DESC');
+async function unsubscribe(t) {
+  return (await q.run('UPDATE waitlist SET unsubscribed_at = ? WHERE token = ? AND unsubscribed_at IS NULL', [new Date().toISOString(), String(t)])).changes > 0;
 }
-// Emails the current store password to everyone on the list (or only those not yet notified).
-function sendEarlyAccess(onlyNew) {
+
+// Emails the current shop password to the list, 100 per call to the mail service and at most
+// BLAST_MAX per click (free hosting limits how much one request may do). People are only
+// marked as "sent" once the mail service accepted their batch, so pressing again continues
+// where it stopped and never emails anyone twice.
+const BLAST_MAX = 500;
+async function sendEarlyAccess(onlyNew) {
   const password = setting('store_password');
-  const rows = db.prepare(`SELECT * FROM waitlist WHERE unsubscribed_at IS NULL ${onlyNew ? 'AND notified_at IS NULL' : ''}`).all();
-  for (const w of rows) {
-    mail.send({ to: w.email, kind: 'early-access', ...templates.earlyAccess(w, password) });
-    db.prepare('UPDATE waitlist SET notified_at = ? WHERE id = ?').run(new Date().toISOString(), w.id);
+  const rows = await q.all(`SELECT * FROM waitlist WHERE unsubscribed_at IS NULL ${onlyNew ? 'AND notified_at IS NULL' : ''} ORDER BY id LIMIT ${BLAST_MAX + 1}`);
+  const more = rows.length > BLAST_MAX;
+  const todo = rows.slice(0, BLAST_MAX);
+  let sent = 0, error = null;
+  for (let i = 0; i < todo.length; i += 100) {
+    const chunk = todo.slice(i, i + 100);
+    const r = await mail.blast(chunk.map((w) => ({ to: w.email, ...templates.earlyAccess(w, password) })), 'early-access');
+    if (!r.ok) { error = r.error; break; }
+    await q.run(`UPDATE waitlist SET notified_at = ? WHERE id IN (${chunk.map(() => '?').join(',')})`, [new Date().toISOString(), ...chunk.map((w) => w.id)]);
+    sent += chunk.length;
   }
-  return rows.length;
+  return { sent, total: todo.length, more, error };
 }
 
 module.exports = { loadCart, serializeCart, setQty, summarize, validateCheckout, createOrder, StockError, getOrder, getOrderByToken, listOrders,

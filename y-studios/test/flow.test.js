@@ -6,10 +6,19 @@ const fs = require('node:fs'); const os = require('node:os'); const path = requi
 
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'ys-test-'));
 process.env.ADMIN_PASSWORD = 'test-admin'; process.env.OWNER_EMAIL = 'owner@example.com';
-delete process.env.RESEND_API_KEY;
+process.env.RESEND_API_KEY = 're_test';
+// stand in for the mail service: record what would be sent, deliver nothing
+const outbox = [];
+const realFetch = globalThis.fetch;
+globalThis.fetch = async (url, opts) => {
+  if (!String(url).startsWith('https://api.resend.com/')) return realFetch(url, opts);
+  assert.equal(opts.headers.Authorization, 'Bearer re_test');
+  outbox.push(...JSON.parse(opts.body));
+  return new Response('{"data":[]}', { status: 200 });
+};
 const server = require('../server');
-const { db, setSetting } = require('../src/db');
-const mail = require('../src/email');
+const db = server.sqlite;
+const setSetting = (k, v) => db.prepare('UPDATE settings SET value = ? WHERE key = ?').run(String(v), k).changes || db.prepare('INSERT INTO settings (key, value) VALUES (?, ?)').run(k, String(v));
 
 let base;
 before(() => new Promise((r) => server.listen(0, () => { base = `http://127.0.0.1:${server.address().port}`; r(); })));
@@ -22,7 +31,7 @@ function client() {
     const headers = { ...(opts.headers || {}), cookie: Object.entries(jar).map(([k, v]) => `${k}=${v}`).join('; ') };
     let body = opts.body;
     if (opts.form) { body = new URLSearchParams(opts.form).toString(); headers['content-type'] = 'application/x-www-form-urlencoded'; }
-    const res = await fetch(base + url, { method: opts.form || body ? 'POST' : 'GET', ...opts, headers, body, redirect: 'manual' });
+    const res = await realFetch(base + url, { method: opts.form || body ? 'POST' : 'GET', ...opts, headers, body, redirect: 'manual' });
     for (const c of res.headers.getSetCookie()) { const [kv] = c.split(';'); const i = kv.indexOf('='); if (/Max-Age=0/.test(c)) delete jar[kv.slice(0, i)]; else jar[kv.slice(0, i)] = kv.slice(i + 1); }
     return { status: res.status, location: res.headers.get('location'), text: await res.text() };
   };
@@ -85,7 +94,7 @@ test('admin: needs the password, toggles the lock, emails the password to the li
 });
 
 test('cross-site posts are refused', async () => {
-  const r = await fetch(base + '/cart/add', { method: 'POST', headers: { origin: 'https://evil.example', 'content-type': 'application/x-www-form-urlencoded' }, body: 'variant=1' });
+  const r = await realFetch(base + '/cart/add', { method: 'POST', headers: { origin: 'https://evil.example', 'content-type': 'application/x-www-form-urlencoded' }, body: 'variant=1' });
   assert.equal(r.status, 403);
 });
 
@@ -116,8 +125,9 @@ test('order: bag, validation, cash on delivery, stock, both emails', async () =>
   const [cust] = emails('order-confirmation'); const [owner] = emails('owner-new-order');
   assert.equal(cust.recipient, 'buyer@example.com'); assert.match(cust.html, /YS-1001/); assert.match(cust.html, /SAR 617/); assert.match(cust.html, /thank you, Sara/);
   assert.equal(owner.recipient, 'owner@example.com'); assert.match(owner.html, /12 Tahlia St/); assert.match(owner.html, /0551234567/);
-  await mail.idle();
-  assert.equal(db.prepare('SELECT status FROM emails WHERE id = ?').get(cust.id).status, 'logged');
+  assert.equal(cust.status, 'sent');
+  const delivered = outbox.find((m) => m.subject.includes('YS-1001') && m.to[0] === 'buyer@example.com');
+  assert.ok(delivered, 'the confirmation reached the mail service'); assert.equal(delivered.reply_to, 'owner@example.com');
 });
 
 test('shipping fee applies under the free-shipping line', async () => {
@@ -142,8 +152,9 @@ test('stock: cannot oversell, card is not selectable until a gateway is connecte
   assert.equal(db.prepare('SELECT COUNT(*) n FROM orders').get().n, count);
   // and the true race (bag checked before, order written after someone else bought it) is caught by the database
   const orders = require('../src/orders');
+  await require('../src/db').begin();
   const stale = { lines: [{ variantId: tray, slug: 'stainless-steel-tray', name: 'stainless steel tray', variant: 'one size', price: 11900, qty: 1 }] };
-  assert.throws(() => orders.createOrder(stale, address), orders.StockError);
+  await assert.rejects(() => orders.createOrder(stale, address), orders.StockError);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM orders').get().n, count);
   assert.equal(db.prepare('SELECT stock FROM variants WHERE id = ?').get(tray).stock, 0);
   assert.match((await client()('/products/stainless-steel-tray')).text, /sold out/);
@@ -174,4 +185,30 @@ test('closing the shop again locks out everyone without the password', async () 
   assert.match((await v('/')).text, /the shop is closed/);
   assert.equal((await v('/checkout', { form: address })).status, 403);
   assert.equal((await v('/media/wallet/x.jpg')).status, 302);
+});
+
+test('photos: upload, shown in the shop, hidden while locked, delete', async () => {
+  const a = client();
+  await a('/admin/login', { form: { password: 'test-admin' } });
+  const jpg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(64, 7)]);
+  const up = await a('/admin/products/2/images', { method: 'POST', body: jpg, headers: { 'content-type': 'image/jpeg' } });
+  assert.equal(JSON.parse(up.text).ok, true);
+  assert.equal((await a('/admin/products/2/images', { method: 'POST', body: Buffer.from('<script>'), headers: { 'content-type': 'image/jpeg' } })).status, 400);
+  const src = (await a('/products/wallet')).text.match(/src="(\/media\/wallet\/[^"]+)"/)[1];
+  const got = await realFetch(base + src, { redirect: 'manual' });
+  assert.equal(got.status, 302, 'a locked-out visitor cannot fetch the photo');
+  await a('/admin/products/2/images/delete', { form: { file: src.split('/').pop() } });
+  assert.doesNotMatch((await a('/products/wallet')).text, /\/media\/wallet\//);
+});
+
+test('waitlist mailing: stops and marks nobody when the mail service fails', async () => {
+  const a = client();
+  await a('/admin/login', { form: { password: 'test-admin' } });
+  db.prepare("INSERT INTO waitlist (email, source, token, created_at) VALUES ('late@example.com','lock','tok2','2026-01-01')").run();
+  const saved = globalThis.fetch;
+  globalThis.fetch = async (url, o) => String(url).startsWith('https://api.resend.com/') ? new Response('rate limited', { status: 429 }) : realFetch(url, o);
+  const r = await a('/admin/waitlist/send', { form: { who: 'new' } });
+  globalThis.fetch = saved;
+  assert.match(decodeURIComponent(r.location), /sent to 0 of 1, then stopped/);
+  assert.equal(db.prepare("SELECT notified_at FROM waitlist WHERE email = 'late@example.com'").get().notified_at, null);
 });

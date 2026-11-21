@@ -49,17 +49,6 @@ const token = (bytes = 18) => crypto.randomBytes(bytes).toString('base64url');
 const isEmail = (s) => typeof s === 'string' && s.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
 const clean = (s, max = 200) => String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 
-// --- tiny in-memory rate limiter ---
-const buckets = new Map();
-function rateLimit(key, max, windowMs) {
-  const now = Date.now();
-  const b = buckets.get(key);
-  if (!b || b.reset < now) { buckets.set(key, { n: 1, reset: now + windowMs }); return true; }
-  b.n += 1;
-  return b.n <= max;
-}
-setInterval(() => { const now = Date.now(); for (const [k, b] of buckets) if (b.reset < now) buckets.delete(k); }, 60_000).unref();
-
 const fmtDate = (iso) => new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Riyadh' });
 
-module.exports = { Raw, raw, esc, html, render, money, toMinor, sign, unsign, safeEqual, token, isEmail, clean, rateLimit, fmtDate };
+module.exports = { Raw, raw, esc, html, render, money, toMinor, sign, unsign, safeEqual, token, isEmail, clean, fmtDate };

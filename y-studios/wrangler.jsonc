@@ -1,0 +1,11 @@
+{
+  // Cloudflare deployment. `npx wrangler deploy` creates the database and photo store on first run.
+  "name": "y-studios",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./public" },
+  "d1_databases": [{ "binding": "DB", "database_name": "y-studios" }],
+  "kv_namespaces": [{ "binding": "MEDIA" }],
+  "observability": { "enabled": true }
+}

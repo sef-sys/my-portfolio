@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server.js",
     "dev": "node --disable-warning=ExperimentalWarning --watch server.js",
+    "deploy": "npx wrangler deploy",
     "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
   }
 }
