@@ -198,3 +198,4 @@ table.sizes { width: 100%; border-collapse: collapse; margin-bottom: 14px; } .si
 input.hp { display: none !important; }   /* spam honeypot: people never see it */
 .line-media, .line-media:hover { text-decoration: none; color: inherit; }
 .pair { align-items: start; } .card-meta > span, .line-price { white-space: nowrap; }
+.archive .page-title { margin-bottom: 8px; } .archive-lead { color: var(--muted); margin-bottom: 32px; }

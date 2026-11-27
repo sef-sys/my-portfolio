@@ -38,9 +38,16 @@ function overview({ s, stats, orders, flash, warnings }) {
 ${warnings.map((w) => html`<p class="alert">${w}</p>`)}
 <section class="a-status ${locked ? 'is-locked' : 'is-open'}">
   <div><p class="label">the shop is</p><p class="display a-state">${locked ? 'closed.' : 'open.'}</p>
-  <p class="muted">${locked ? 'visitors see the waitlist page. only people with the password get in.' : 'anyone can browse and order.'}</p></div>
+  <p class="muted">${locked ? 'visitors see the waitlist page. only people with the password get in.' : s.mode === 'gallery' ? 'anyone can browse. nothing is for sale while it is a gallery.' : 'anyone can browse and order.'}</p></div>
   <form method="post" action="/admin/lock"><input type="hidden" name="locked" value="${locked ? '0' : '1'}">
   <button class="btn ${locked ? '' : 'btn-danger'}">${locked ? 'open the shop' : 'close the shop'}</button></form>
+</section>
+<section class="a-status a-mode">
+  <div><p class="label">the site is a</p><p class="display a-state">${s.mode === 'gallery' ? 'gallery.' : 'shop.'}</p>
+  <p class="muted">${s.mode === 'gallery' ? 'pieces are on display. no bag, no checkout. the archive is showing.' : 'people can add to the bag and order. the archive is hidden.'}</p>
+  ${s.mode === 'gallery' ? html`<form method="post" action="/admin/gallery-prices" class="a-inline"><label class="check"><input type="checkbox" name="show" ${s.gallery_prices === '1' ? raw('checked') : ''} data-autosubmit> <span>show prices in the gallery</span></label><noscript><button class="link">save</button></noscript></form>` : ''}</div>
+  <form method="post" action="/admin/mode"><input type="hidden" name="mode" value="${s.mode === 'gallery' ? 'shop' : 'gallery'}">
+  <button class="btn">${s.mode === 'gallery' ? 'switch to shop' : 'switch to gallery'}</button></form>
 </section>
 <div class="a-stats">
   <p><span class="label">orders</span><b>${stats.orders}</b></p><p><span class="label">revenue</span><b>${money(stats.revenue)}</b></p>
@@ -110,7 +117,15 @@ function products({ products, flash }) {
   return shell({ title: 'products', active: 'products', flash, body: html`<div class="sec-head"><h1 class="label">products</h1></div>
 <div class="tablewrap"><table class="a-table"><thead><tr><th>product</th><th>price</th><th>stock</th><th>photos</th><th>visible</th></tr></thead><tbody>
 ${products.map((p) => html`<tr><td><a href="/admin/products/${p.id}"><b>${p.name}</b></a></td><td>${money(p.price)}</td>
-<td>${p.variants.map((v) => `${v.label}: ${v.stock}`).join(' · ')}</td><td>${p.images.length || html`<span class="muted">none yet</span>`}</td><td>${p.active ? 'yes' : 'hidden'}</td></tr>`)}</tbody></table></div>` });
+<td>${p.variants.map((v) => `${v.label}: ${v.stock}`).join(' · ')}</td><td>${p.images.length || html`<span class="muted">none yet</span>`}</td><td>${p.active ? 'yes' : 'hidden'}${p.archived ? ' · archive' : ''}</td></tr>`)}</tbody></table></div>
+<form method="post" action="/admin/products/new" class="a-card a-form a-narrow">
+  <h2 class="label">add a piece</h2>
+  <label>name<input name="name" required minlength="2" maxlength="80"></label>
+  <label>sizes, comma separated (leave empty for one size)<input name="sizes" placeholder="S, M, L, XL"></label>
+  <label class="check"><input type="checkbox" name="archived"> <span>this is an archive piece (shown only in gallery mode, never sold)</span></label>
+  <button class="btn">add</button>
+  <p class="muted small">it starts hidden. add photos and copy, then tick “visible”.</p>
+</form>` });
 }
 
 function product({ p, flash }) {
@@ -129,7 +144,8 @@ function product({ p, flash }) {
   <label>size guide (one row per line, columns split with | , first row is the header. leave empty for none)<textarea name="size_guide" rows="5">${p.size_guide}</textarea></label>
   <h2 class="label">stock</h2>
   <div class="a-stock">${p.variants.map((v) => html`<label>${v.label}<input type="number" name="stock_${v.id}" value="${v.stock}" min="0" step="1" required></label>`)}</div>
-  <label class="check"><input type="checkbox" name="active" ${p.active ? raw('checked') : ''}> <span>visible in the shop</span></label>
+  <label class="check"><input type="checkbox" name="active" ${p.active ? raw('checked') : ''}> <span>visible</span></label>
+  <label class="check"><input type="checkbox" name="archived" ${p.archived ? raw('checked') : ''}> <span>archive piece (shown only in gallery mode, never sold)</span></label>
   <button class="btn">save</button>
 </form>
 <section class="a-card"><h2 class="label">photos</h2>

@@ -7,6 +7,9 @@ const payments = require('../payments');
 const ASSET_V = '1';
 
 // ---------- shared ----------
+// Gallery mode: pieces are shown, not sold. Prices appear only if the owner turned them on.
+const isGallery = () => setting('mode') === 'gallery';
+const showPrice = () => !isGallery() || setting('gallery_prices') === '1';
 function page({ title, description, body, cart, bodyClass = '', bare = false, preview = false, noindex = false, path = '/' }) {
   const t = title ? `${title} · y-studios` : 'y-studios · be delusional.';
   const d = description || 'y-studios. everyday objects in small batches, packed by hand in jeddah. be delusional.';
@@ -32,15 +35,15 @@ ${noindex ? raw('<meta name="robots" content="noindex">') : ''}
 <a class="skip" href="#main">skip to content</a>
 ${preview ? html`<div class="preview-bar">shop is locked. you are seeing it because you are signed in as admin. <a href="/admin">admin</a></div>` : ''}
 ${bare ? '' : html`
-${announcement ? html`<p class="announce">${announcement}</p>` : ''}
+${announcement && !isGallery() ? html`<p class="announce">${announcement}</p>` : ''}
 <header class="head">
-  <nav class="head-nav" aria-label="main"><a href="/#shop">shop</a><a href="/pages/about">about</a></nav>
+  <nav class="head-nav" aria-label="main"><a href="/#shop">${isGallery() ? 'objects' : 'shop'}</a>${isGallery() ? html`<a href="/archive">archive</a>` : ''}<a href="/pages/about">about</a></nav>
   <a class="wordmark" href="/" aria-label="y-studios home">y-studios</a>
-  <div class="head-end"><a class="bag-link" href="/cart" data-open-bag>bag <span class="bag-count" data-bag-count>${cart ? cart.count : 0}</span></a></div>
+  <div class="head-end">${isGallery() ? '' : html`<a class="bag-link" href="/cart" data-open-bag>bag <span class="bag-count" data-bag-count>${cart ? cart.count : 0}</span></a>`}</div>
 </header>`}
 <main id="main">${body}</main>
 ${bare ? '' : footer()}
-${bare ? '' : html`<aside class="drawer" id="bag" aria-label="your bag" hidden><div class="drawer-scrim" data-close-bag></div>
+${bare || isGallery() ? '' : html`<aside class="drawer" id="bag" aria-label="your bag" hidden><div class="drawer-scrim" data-close-bag></div>
 <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="bag-title" tabindex="-1">
 <div class="drawer-head"><h2 id="bag-title" class="label">your bag</h2><button class="link" type="button" data-close-bag>close</button></div>
 <div class="drawer-body" data-bag-body>${cart ? cartLines(cart, true) : ''}</div></div></aside>`}
@@ -119,8 +122,8 @@ function locked({ error, joined, next = '/' }) {
 // ---------- home ----------
 function productCard(p, i) {
   return html`<a class="card" href="/products/${p.slug}">
-  <div class="card-media">${media(p.images[0], p.name, { eager: i < 3, n: i + 1 })}${p.soldOut ? html`<span class="badge">sold out</span>` : ''}</div>
-  <div class="card-meta"><h3 class="display">${p.name}</h3><span class="${p.soldOut ? 'muted' : ''}">${money(p.price)}</span></div>
+  <div class="card-media">${media(p.images[0], p.name, { eager: i < 3, n: i + 1 })}${p.archived ? html`<span class="badge">archive</span>` : p.soldOut && !isGallery() ? html`<span class="badge">sold out</span>` : ''}</div>
+  <div class="card-meta"><h3 class="display">${p.name}</h3>${showPrice() && !p.archived ? html`<span class="${p.soldOut ? 'muted' : ''}">${money(p.price)}</span>` : ''}</div>
 </a>`;
 }
 
@@ -131,7 +134,7 @@ function home({ products, cart, preview }) {
     <p class="label">batch 001 · jeddah</p>
     <h1 class="display">be delusional.</h1>
     <p class="hero-sub">everyday objects with something to say. made in small batches, packed by hand.</p>
-    <a class="btn" href="#shop">shop the batch</a>
+    <a class="btn" href="#shop">${isGallery() ? 'see the batch' : 'shop the batch'}</a>
   </div>
 </section>
 <section class="shop" id="shop" aria-labelledby="shop-title">
@@ -146,7 +149,7 @@ function home({ products, cart, preview }) {
 <ul class="promises">
   <li><b class="label">small batches</b><span>when it is gone, it is gone.</span></li>
   <li><b class="label">packed by hand</b><span>in jeddah, by the person who made the brand.</span></li>
-  <li><b class="label">pay on delivery</b><span>cash on delivery across saudi.</span></li>
+  ${isGallery() ? html`<li><b class="label">not for sale yet</b><span>join the list to hear when it drops.</span></li>` : html`<li><b class="label">pay on delivery</b><span>cash on delivery across saudi.</span></li>`}
 </ul>`;
   return page({ body, cart, preview, path: '/' });
 }
@@ -174,11 +177,15 @@ function product({ p, cart, preview, others }) {
 <article class="pdp">
   <div class="pdp-gallery" data-gallery>${gallery.map((src, i) => html`<div class="pdp-shot">${media(src, `${p.name}, photo ${i + 1}`, { eager: i === 0, n: i + 1 })}</div>`)}</div>
   <div class="pdp-info">
-    <nav class="crumb label" aria-label="breadcrumb"><a href="/#shop">shop</a> / <span>${p.name}</span></nav>
+    <nav class="crumb label" aria-label="breadcrumb">${p.archived ? html`<a href="/archive">archive</a>` : html`<a href="/#shop">${isGallery() ? 'objects' : 'shop'}</a>`} / <span>${p.name}</span></nav>
     <h1 class="display">${p.name}</h1>
-    <p class="pdp-price">${money(p.price)}</p>
+    ${showPrice() && !p.archived ? html`<p class="pdp-price">${money(p.price)}</p>` : ''}
     <p class="pdp-blurb">${p.blurb}</p>
-    ${p.soldOut ? html`
+    ${p.archived ? html`
+      <p class="soldout label">archive piece · not for sale</p>` : isGallery() ? html`
+      <p class="soldout label">not for sale yet</p>
+      <p class="muted">leave your email. you will hear first when it drops.</p>
+      ${signupForm(`drop:${p.slug}`, 'tell me')}` : p.soldOut ? html`
       <p class="soldout label">sold out</p>
       <p class="muted">leave your email. we will tell you if it comes back.</p>
       ${signupForm(`restock:${p.slug}`, 'notify me')}` : html`
@@ -196,7 +203,7 @@ function product({ p, cart, preview, others }) {
     </form>
     ${p.variants.some((v) => v.stock <= 0) ? html`<details class="notify"><summary>your size sold out?</summary>
       ${signupForm(`restock:${p.slug}`, 'notify me', html`<label class="sr" for="rs-size">size</label><select id="rs-size" name="size">${p.variants.filter((v) => v.stock <= 0).map((v) => html`<option>${v.label}</option>`)}</select>`)}</details>` : ''}`}
-    <ul class="pdp-notes">
+    <ul class="pdp-notes" ${isGallery() ? raw('hidden') : ''}>
       <li>cash on delivery across saudi</li>
       <li>${Number(setting('free_shipping_over')) > 0 ? `free shipping over ${money(Number(setting('free_shipping_over')))}` : `shipping ${money(Number(setting('shipping_fee')))}`}</li>
     </ul>
@@ -204,14 +211,23 @@ function product({ p, cart, preview, others }) {
       <details open><summary>about it</summary><p>${p.description}</p></details>
       ${lines(p.details).length ? html`<details><summary>details</summary><ul>${lines(p.details).map((l) => html`<li>${l}</li>`)}</ul></details>` : ''}
       ${lines(p.care).length ? html`<details><summary>care</summary><ul>${lines(p.care).map((l) => html`<li>${l}</li>`)}</ul></details>` : ''}
-      <details><summary>shipping & returns</summary><p>orders leave the studio within 1 to 3 working days. unworn, unused pieces can come back within 7 days. <a href="/pages/shipping">shipping</a> · <a href="/pages/returns">returns</a></p></details>
+      <details ${isGallery() ? raw('hidden') : ''}><summary>shipping & returns</summary><p>orders leave the studio within 1 to 3 working days. unworn, unused pieces can come back within 7 days. <a href="/pages/shipping">shipping</a> · <a href="/pages/returns">returns</a></p></details>
     </div>
   </div>
 </article>
 ${guide}
-${others.length ? html`<section class="shop more"><div class="sec-head"><h2 class="label">also in batch 001</h2></div><div class="grid">${others.map(productCard)}</div></section>` : ''}
-${p.soldOut ? '' : html`<div class="sticky-buy" data-sticky><span><b class="display">${p.name}</b> ${money(p.price)}</span><a class="btn" href="#main" data-sticky-add>add to bag</a></div>`}`;
+${others.length ? html`<section class="shop more"><div class="sec-head"><h2 class="label">${p.archived ? 'also in the archive' : 'also in batch 001'}</h2></div><div class="grid">${others.map(productCard)}</div></section>` : ''}
+${p.soldOut || isGallery() || p.archived ? '' : html`<div class="sticky-buy" data-sticky><span><b class="display">${p.name}</b> ${money(p.price)}</span><a class="btn" href="#main" data-sticky-add>add to bag</a></div>`}`;
   return page({ title: p.name, description: p.blurb, body, cart, preview, path: `/products/${p.slug}` });
+}
+
+// ---------- archive (gallery mode only) ----------
+function archive({ products, cart, preview }) {
+  return page({ title: 'archive', cart, preview, path: '/archive', body: html`<section class="shop archive" aria-labelledby="arc-title">
+  <h1 id="arc-title" class="display page-title">archive</h1>
+  <p class="lead archive-lead">pieces made along the way. shown, not sold.</p>
+  ${products.length ? html`<div class="grid">${products.map(productCard)}</div>` : html`<p class="muted">nothing in the archive yet.</p>`}
+</section>` });
 }
 
 // ---------- cart ----------
@@ -378,4 +394,4 @@ function notice({ title, text }) {
 <div class="lock-core"><h1 class="display lock-title">${title}</h1><p class="lock-note">${text}</p></div><p class="lock-tag display">be delusional.</p></section>` });
 }
 
-module.exports = { notice, page, locked, home, product, cartPage, cartLines, checkout, order, staticPage, message, PAGES };
+module.exports = { archive, notice, page, locked, home, product, cartPage, cartLines, checkout, order, staticPage, message, PAGES };

@@ -20,6 +20,8 @@ The shop starts **closed**. The default shop password is `delusional`.
 | | |
 |---|---|
 | Lock mode | One button in `/admin` closes or opens the shop instantly. Closed = visitors only see the waitlist page; product pages, photos, bag and checkout are blocked on the server, not just hidden. |
+| Gallery mode | A second button in `/admin` turns the shop into a gallery: pieces are on display with no bag and no checkout (blocked on the server), prices hidden unless you tick the box. Works together with the lock. |
+| Archive | Pieces marked "archive" get their own `/archive` page that exists only in gallery mode and can never be bought. Add pieces under products → "add a piece". |
 | Waitlist | Email signup on the lock screen, the footer and sold-out sizes. Welcome email, unsubscribe link, CSV export. |
 | Early access | "Send password to the list" emails the current password plus a one-tap entry link. Nobody is emailed twice. Changing the password locks out everyone who had the old one. |
 | Drop date | Optional opening date and time on the lock screen with a countdown. |

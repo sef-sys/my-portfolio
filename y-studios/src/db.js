@@ -15,7 +15,7 @@ const SCHEMA = [
     id INTEGER PRIMARY KEY, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL, price INTEGER NOT NULL,
     blurb TEXT NOT NULL DEFAULT '', description TEXT NOT NULL DEFAULT '', details TEXT NOT NULL DEFAULT '',
     care TEXT NOT NULL DEFAULT '', size_guide TEXT NOT NULL DEFAULT '',
-    position INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1)`,
+    position INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1, archived INTEGER NOT NULL DEFAULT 0)`,
   // CHECK (stock >= 0) is what makes overselling impossible: an order that would take
   // stock below zero fails, and the whole order batch is rolled back with it.
   `CREATE TABLE IF NOT EXISTS variants (
@@ -39,6 +39,8 @@ const SCHEMA = [
 ];
 
 const DEFAULTS = {
+  mode: 'shop',                     // 'shop' = selling, 'gallery' = display only (no prices to pay, no bag, no checkout)
+  gallery_prices: '0',              // show prices while in gallery mode
   locked: '1',                      // launch locked: nothing is on sale until you open the shop
   store_password: 'delusional',
   lock_headline: 'the shop is closed.',
@@ -74,13 +76,24 @@ const SEED = [
     care: 'wipe clean\nfingerprints are part of it', size_guide: '', variants: ['one size'] },
 ];
 
+// Changes to tables that already exist on a live database. Each runs once.
+const SCHEMA_VERSION = 2;
+const MIGRATIONS = { 2: 'ALTER TABLE products ADD COLUMN archived INTEGER NOT NULL DEFAULT 0' };
+async function migrate(from) {
+  for (let v = from + 1; v <= SCHEMA_VERSION; v += 1) {
+    try { await db.run(MIGRATIONS[v]); } catch (e) { if (!/duplicate column/i.test(String(e && e.message))) throw e; }
+  }
+  await db.run('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value', ['schema', String(SCHEMA_VERSION)]);
+}
+
 function init(dbAdapter, mediaAdapter) { db = dbAdapter; media = mediaAdapter; ready = false; }
 
 async function setup() {
   await db.batch(SCHEMA.map((sql) => [sql, []]));
   const { n } = await db.get('SELECT COUNT(*) AS n FROM products');
   if (n > 0) return;
-  const stmts = [['INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)', ['next_order', DEFAULTS.next_order]]];
+  const stmts = [['INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)', ['next_order', DEFAULTS.next_order]],
+    ['INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)', ['schema', String(SCHEMA_VERSION)]]];
   SEED.forEach((p, i) => {
     stmts.push(['INSERT INTO products (id, slug, name, price, blurb, description, details, care, size_guide, position) VALUES (?,?,?,?,?,?,?,?,?,?)',
       [i + 1, p.slug, p.name, p.price, p.blurb, p.description, p.details, p.care, p.size_guide, i]]);
@@ -97,6 +110,8 @@ async function begin() {
     await setup();
     rows = await db.all('SELECT key, value FROM settings');
   }
+  const have = Number((rows.find((r) => r.key === 'schema') || {}).value || 1);
+  if (have < SCHEMA_VERSION) await migrate(have);
   ready = true;
   S = { ...DEFAULTS, owner_email: config.ownerEmail, ...Object.fromEntries(rows.map((r) => [r.key, r.value])) };
 }
@@ -127,6 +142,17 @@ function findVariant(products, id) {
   return null;
 }
 
+async function addProduct(name, sizes, archived) {
+  const slug = `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'piece'}`;
+  const taken = (await db.all('SELECT slug FROM products')).map((r) => r.slug);
+  let unique = slug; for (let i = 2; taken.includes(unique); i += 1) unique = `${slug}-${i}`;
+  const { n } = await db.get('SELECT COALESCE(MAX(position), 0) + 1 AS n FROM products');
+  // new pieces start hidden so nothing half-finished shows up in the shop
+  const r = await db.run('INSERT INTO products (slug, name, price, position, active, archived) VALUES (?,?,?,?,0,?)', [unique, name, 0, n, archived ? 1 : 0]);
+  await db.batch((sizes.length ? sizes : ['one size']).map((label, j) => ['INSERT INTO variants (product_id, label, stock, position) VALUES (?,?,0,?)', [r.lastId, label, j]]));
+  return r.lastId;
+}
+
 // ---------- photos ----------
 async function addPhoto(slug, bytes, type, ext, rand) {
   const key = `${slug}/${Date.now()}-${rand}${ext}`;
@@ -155,5 +181,5 @@ async function rateLimit(key, max, windowMs) {
   return !r || r.n <= max;
 }
 
-module.exports = { init, begin, setting, settings, setSetting, catalog, findVariant, addPhoto, deletePhoto, getPhoto, rateLimit,
+module.exports = { init, begin, setting, settings, setSetting, catalog, findVariant, addProduct, addPhoto, deletePhoto, getPhoto, rateLimit,
   q: { all: (...a) => db.all(...a), get: (...a) => db.get(...a), run: (...a) => db.run(...a), batch: (...a) => db.batch(...a) } };

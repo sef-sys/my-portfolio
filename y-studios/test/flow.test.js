@@ -212,3 +212,47 @@ test('waitlist mailing: stops and marks nobody when the mail service fails', asy
   assert.match(decodeURIComponent(r.location), /sent to 0 of 1, then stopped/);
   assert.equal(db.prepare("SELECT notified_at FROM waitlist WHERE email = 'late@example.com'").get().notified_at, null);
 });
+
+test('gallery mode: pieces on display, nothing buyable, archive appears only there', async () => {
+  db.prepare('DELETE FROM hits').run(); // earlier tests used up the admin sign-in attempts (6 per 15 minutes)
+  const a = client();
+  await a('/admin/login', { form: { password: 'test-admin' } });
+  await a('/admin/lock', { form: { locked: '0' } });
+  const made = await a('/admin/products/new', { form: { name: 'First Sample Tee', sizes: '', archived: 'on' } });
+  const pid = made.location.match(/products\/(\d+)/)[1];
+  await a(`/admin/products/${pid}`, { form: { name: 'first sample tee', price: '0', active: 'on', archived: 'on' } });
+  const wallet = db.prepare("SELECT v.id FROM variants v JOIN products p ON p.id = v.product_id WHERE p.slug = 'wallet'").get().id;
+  const orderCount = () => db.prepare('SELECT COUNT(*) n FROM orders').get().n;
+
+  // shop mode: archive is invisible everywhere
+  const v = client();
+  assert.doesNotMatch((await v('/')).text, /first sample tee|href="\/archive"/);
+  assert.equal((await v('/archive')).status, 404);
+  assert.equal((await v('/products/first-sample-tee')).status, 404);
+  await v('/cart/add', { form: { variant: wallet } });
+
+  await a('/admin/mode', { form: { mode: 'gallery' } });
+  const home = (await v('/')).text;
+  assert.match(home, /wallet/); assert.match(home, /href="\/archive"/);
+  assert.doesNotMatch(home, /SAR 149|data-open-bag|first sample tee/);
+  assert.match((await v('/archive')).text, /first sample tee/);
+  const pdp = (await v('/products/wallet')).text;
+  assert.match(pdp, /not for sale yet/); assert.doesNotMatch(pdp, /add to bag|SAR 149/);
+  assert.match((await v('/products/first-sample-tee')).text, /archive piece/);
+  // buying is blocked on the server, not just hidden
+  const n = orderCount();
+  assert.equal((await v('/checkout')).status, 302);
+  assert.notEqual((await v('/checkout', { form: address })).location, null);
+  assert.equal((await v('/cart/add', { form: { variant: wallet }, headers: { accept: 'application/json' } })).status, 409);
+  assert.equal(orderCount(), n);
+  await a('/admin/gallery-prices', { form: { show: 'on' } });
+  assert.match((await v('/')).text, /SAR 149/);
+
+  // back to shop: selling again, archive gone, an archive piece can never be put in a bag
+  await a('/admin/mode', { form: { mode: 'shop' } });
+  assert.match((await v('/products/wallet')).text, /add to bag/);
+  assert.equal((await v('/archive')).status, 404);
+  const arcVariant = db.prepare('SELECT id FROM variants WHERE product_id = ?').get(Number(pid)).id;
+  db.prepare('UPDATE variants SET stock = 5 WHERE id = ?').run(arcVariant);
+  assert.equal((await v('/cart/add', { form: { variant: arcVariant }, headers: { accept: 'application/json' } })).status, 409);
+});

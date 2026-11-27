@@ -152,15 +152,24 @@ async function route(request, { ip }) {
   }
 
   const all = await store.catalog();
-  const products = all.filter((x) => x.active);
-  const cart = orders.loadCart(cookies.ys_cart, all);
+  // Gallery mode: the pieces are on display, nothing can be bought. Archive pieces exist only there.
+  const gallery = setting('mode') === 'gallery';
+  const products = all.filter((x) => x.active && !x.archived);
+  const archive = gallery ? all.filter((x) => x.active && x.archived) : [];
+  const cart = orders.loadCart(gallery ? '[]' : cookies.ys_cart, all.filter((x) => !x.archived));
   const saveCart = (c) => r.cookie('ys_cart', orders.serializeCart(c), 30 * DAY);
+
+  if (gallery && (p === '/checkout' || p === '/cart' || p.startsWith('/cart/') || p === '/cart.json')) {
+    if (method === 'GET') return r.redirect('/', 302);
+    return r.wantsJson ? r.json(409, { ok: false, message: 'not for sale yet.', count: 0, html: '' }) : r.redirect('/');
+  }
+  if (method === 'GET' && p === '/archive') return gallery ? r.send(200, shop.archive({ products: archive, cart, preview })) : notFound(r, cart);
 
   if (method === 'GET' && p === '/') return r.send(200, shop.home({ products, cart, preview }));
   if (method === 'GET' && p.startsWith('/products/')) {
     const prod = all.find((x) => x.slug === p.slice(10));
-    if (!prod || (!prod.active && !adminOk)) return notFound(r, cart);
-    return r.send(200, shop.product({ p: prod, cart, preview, others: products.filter((x) => x.id !== prod.id) }));
+    if (!prod || (!prod.active && !adminOk) || (prod.archived && !gallery && !adminOk)) return notFound(r, cart);
+    return r.send(200, shop.product({ p: prod, cart, preview, others: (prod.archived ? archive : products).filter((x) => x.id !== prod.id) }));
   }
   if (method === 'GET' && p.startsWith('/pages/')) {
     const pg = shop.staticPage({ slug: p.slice(7), cart, preview });
@@ -282,6 +291,19 @@ async function adminRoutes(request, r, { p, method, url, ip, adminOk }) {
   }
 
   const b = await form(request);
+  if (p === '/admin/mode') {
+    const mode = b.mode === 'gallery' ? 'gallery' : 'shop';
+    await setSetting('mode', mode);
+    return back('/admin', mode === 'gallery' ? 'gallery mode is on. nothing can be bought.' : 'shop mode is on. people can buy.');
+  }
+  if (p === '/admin/gallery-prices') { await setSetting('gallery_prices', b.show ? '1' : '0'); return back('/admin', 'saved.'); }
+  if (p === '/admin/products/new') {
+    const name = clean(b.name, 80).toLowerCase();
+    if (name.length < 2) return back('/admin/products', 'give it a name first.');
+    const sizes = clean(b.sizes, 80).split(',').map((x) => clean(x, 12)).filter(Boolean).slice(0, 8);
+    const newId = await store.addProduct(name, sizes, Boolean(b.archived));
+    return back(`/admin/products/${newId}`, 'created. it is hidden until you tick “visible”.');
+  }
   if (p === '/admin/lock') { await setSetting('locked', b.locked === '1' ? '1' : '0'); return back('/admin', b.locked === '1' ? 'the shop is now closed.' : 'the shop is now open.'); }
   if (p === '/admin/lock-settings') {
     const pw = clean(b.store_password, 60);
@@ -311,8 +333,8 @@ async function adminRoutes(request, r, { p, method, url, ip, adminOk }) {
   if (/^\/admin\/products\/\d+$/.test(p)) {
     const pr = (await store.catalog()).find((x) => x.id === id); if (!pr) return r.text(404, 'not found');
     const multi = (v, n) => String(v ?? '').replace(/\r/g, '').slice(0, n).trim();
-    const stmts = [['UPDATE products SET name=?, price=?, blurb=?, description=?, details=?, care=?, size_guide=?, active=? WHERE id=?',
-      [clean(b.name, 80) || pr.name, toMinor(b.price), clean(b.blurb, 160), multi(b.description, 2000), multi(b.details, 1000), multi(b.care, 1000), multi(b.size_guide, 1000), b.active ? 1 : 0, pr.id]]];
+    const stmts = [['UPDATE products SET name=?, price=?, blurb=?, description=?, details=?, care=?, size_guide=?, active=?, archived=? WHERE id=?',
+      [clean(b.name, 80) || pr.name, toMinor(b.price), clean(b.blurb, 160), multi(b.description, 2000), multi(b.details, 1000), multi(b.care, 1000), multi(b.size_guide, 1000), b.active ? 1 : 0, b.archived ? 1 : 0, pr.id]]];
     for (const v of pr.variants) { const n = Math.floor(Number(b[`stock_${v.id}`])); if (Number.isFinite(n) && n >= 0) stmts.push(['UPDATE variants SET stock = ? WHERE id = ?', [n, v.id]]); }
     await q.batch(stmts);
     return back(p, 'saved.');

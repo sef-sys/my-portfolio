@@ -26,3 +26,4 @@
 .a-upload { justify-self: start; cursor: pointer; }
 .a-login { max-width: 340px; margin: 12vh auto 0; display: grid; gap: 14px; text-align: center; } .a-login .wordmark { font-size: 44px; }
 @media (max-width: 800px) { .a-cols { grid-template-columns: 1fr; } .a-stats { grid-template-columns: 1fr 1fr; } .a-stats p:nth-child(3) { border-left: 0; } .a-stats p:nth-child(n+3) { border-top: 1px solid var(--line); } }
+.a-mode { background: var(--cream); } .a-inline { margin-top: 12px; }

@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   document.addEventListener('submit', (e) => { const q = e.target.dataset.confirm; if (q && !confirm(q)) e.preventDefault(); });
+  document.addEventListener('change', (e) => { if (e.target.matches('[data-autosubmit]')) e.target.form.submit(); });
   const input = document.querySelector('[data-upload]');
   if (!input) return;
   const msg = document.querySelector('[data-upload-msg]');
