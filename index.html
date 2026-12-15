@@ -5,7 +5,7 @@
 <meta name="description" content="Yousef AlHamori, Jeddah. Marketing graduate who researches, builds and sells: Saudi small-business research, AI systems, websites, brand concepts and business work.">
 <meta property="og:title" content="Yousef AlHamori | I research it, build it, and sell it">
 <meta property="og:description" content="Research, AI builds, websites, brand concepts and business work from a Jeddah marketing graduate.">
-<meta property="og:image" content="https://www.yousefalhamori.com/og-image.jpg?v=2">
+<meta property="og:image" content="https://www.yousefalhamori.com/og-image.jpg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 
@@ -167,10 +167,10 @@ const cur=document.documentElement.dataset.t||'sand';tp.querySelectorAll('button
 <script>
 {
 const BR={
-sadu:{n:'Sadu House',ar:'بيت السدو',c:'#7E1F23',k:'Brand I invented · Oud and fragrance',cp:'The Pattern Gift',cpa:'هدية بنقشة',p:'Scent is invisible on a phone screen, so every Sadu weave pattern becomes a person on your gift list. I built the name, the woven-band logo, the board, the launch grid and the ads.',im:['sadu-post1','sadu-post2','sadu-post3'],w:'sadu-board'},
-moss:{n:'MOSS',ar:'موس',c:'#3f5a2a',k:'Brand I invented · Cookie and matcha bar',cp:'The 9th Is On Us',cpa:'التاسعة علينا',p:'Eight stamps, the ninth iced matcha is free. I built the wordmark, the box, the cups, the loyalty card, the menu, the receipt and a month of posts.',im:['moss-whisk','moss-snap','moss-box'],w:'moss-pack'},
-albaik:{n:'ALBAIK',ar:'البيك',c:'#c92a1c',k:'Real brand · Unsolicited concept, not affiliated',cp:'Halftime Box',cpa:'بوكس الشوط',p:'Order at kickoff, eat at halftime. I kept the real logo and moved the brand into a stadium at night, with a box that opens like a ticket.',im:['albaik-post1','albaik-post2','albaik-post3'],w:'albaik-board'}};
-document.getElementById('bks').innerHTML=Object.values(BR).map(b=>`<article class="bk" style="--c:${b.c}"><div><h3 class="bo">${b.n}</h3><span class="ar">${b.ar}</span><span class="k">${b.k}</span><p class="cp">${b.cp} <span class="ar" style="display:inline;font-size:24px">${b.cpa}</span></p><p>${b.p}</p></div>
+sadu:{url:'https://www.yousefalhamori.com/work/sadu/',n:'Sadu House',ar:'بيت السدو',c:'#7E1F23',k:'Brand I invented · Oud and fragrance',cp:'The Pattern Gift',cpa:'هدية بنقشة',p:'Scent is invisible on a phone screen, so every Sadu weave pattern becomes a person on your gift list. I built the name, the woven-band logo, the board, the launch grid and the ads.',im:['sadu-post1','sadu-post2','sadu-post3'],w:'sadu-board'},
+moss:{url:'https://www.yousefalhamori.com/work/moss/',n:'MOSS',ar:'موس',c:'#3f5a2a',k:'Brand I invented · Cookie and matcha bar',cp:'The 9th Is On Us',cpa:'التاسعة علينا',p:'Eight stamps, the ninth iced matcha is free. I built the wordmark, the box, the cups, the loyalty card, the menu, the receipt and a month of posts.',im:['moss-whisk','moss-snap','moss-box'],w:'moss-pack'},
+albaik:{url:'https://www.yousefalhamori.com/work/albaik/',n:'ALBAIK',ar:'البيك',c:'#c92a1c',k:'Real brand · Unsolicited concept, not affiliated',cp:'Halftime Box',cpa:'بوكس الشوط',p:'Order at kickoff, eat at halftime. I kept the real logo and moved the brand into a stadium at night, with a box that opens like a ticket.',im:['albaik-post1','albaik-post2','albaik-post3'],w:'albaik-board'}};
+document.getElementById('bks').innerHTML=Object.values(BR).map(b=>`<article class="bk" style="--c:${b.c}"><div><h3 class="bo">${b.n}</h3><span class="ar">${b.ar}</span><span class="k">${b.k}</span><p class="cp">${b.cp} <span class="ar" style="display:inline;font-size:24px">${b.cpa}</span></p><p>${b.p}</p>${b.url?`<p><a href="${b.url}" style="font-weight:800;color:var(--c)">Full case study →</a></p>`:''}</div>
 <div class="th">${b.im.map(i=>`<img src="a/${i}.jpg" alt="${b.n} post" loading="lazy">`).join('')}<img class="wide" src="a/${b.w}.jpg" alt="${b.n} brand board" loading="lazy"></div></article>`).join('');
 
 const pit=document.getElementById('pit'),md=document.getElementById('md');
@@ -185,7 +185,7 @@ document.querySelector('.more').onclick=e=>{const c=e.target.closest('.cd');if(c
 const BY={};Y.builds.concat(Y.web).forEach(x=>BY[x.img]=x);
 
 function openBrand(k,src){const b=BR[k];{const box=md.querySelector('.box'),old=box.querySelector('img,video');if(old.tagName==='VIDEO')old.replaceWith(Object.assign(document.createElement('img'),{alt:''}))}md.querySelector('img').src=src||'a/'+b.im[0]+'.jpg';SFX.pop();
- document.getElementById('mdt').innerHTML=`<h3 class="bo">${b.n}</h3><p class="ar" style="font-size:28px;margin:0;color:${b.c}">${b.ar}</p><p><b>${b.k}</b></p><p><b>${b.cp}</b> <span class="ar">${b.cpa}</span></p><p>${b.p}</p>`;md.classList.add('on');md.querySelector('.x').focus()}
+ document.getElementById('mdt').innerHTML=`<h3 class="bo">${b.n}</h3><p class="ar" style="font-size:28px;margin:0;color:${b.c}">${b.ar}</p><p><b>${b.k}</b></p><p><b>${b.cp}</b> <span class="ar">${b.cpa}</span></p><p>${b.p}</p>${b.url?`<p><a href="${b.url}"><b>Full case study →</b></a></p>`:''}`;md.classList.add('on');md.querySelector('.x').focus()}
 md.onclick=e=>{if(e.target===md||e.target.closest('.x')){md.classList.remove('on');md.querySelector('video')?.pause();SFX.close()}};
 addEventListener('keydown',e=>{if(e.key==='Escape')md.classList.remove('on')});
 document.querySelector('.wk').onclick=e=>{const im=e.target.closest('.th img');if(!im)return;const k=Object.keys(BR).find(k=>im.src.includes(k));openBrand(k,im.src)};

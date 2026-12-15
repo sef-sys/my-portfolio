@@ -5,7 +5,7 @@
 <meta name="description" content="Yousef AlHamori, Jeddah. Marketing graduate who researches, builds and sells: Saudi small-business research, AI systems, websites, brand concepts and business work.">
 <meta property="og:title" content="Yousef AlHamori | I research it, build it, and sell it">
 <meta property="og:description" content="Research, AI builds, websites, brand concepts and business work from a Jeddah marketing graduate.">
-<meta property="og:image" content="https://www.yousefalhamori.com/og-image.jpg?v=2">
+<meta property="og:image" content="https://www.yousefalhamori.com/og-image.jpg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 
@@ -83,7 +83,7 @@ footer{padding:24px 0 90px;font-size:14px;color:var(--ink-2)}
 <section class="b" id="work"><div class="wrap">
 <div class="sh"><div><div class="lbl">03</div><h2>Built with AI</h2></div><p>Systems that run on their own, tools people can use, and edits I directed by prompt.</p></div>
 <div class="grid" id="g-ai"></div></div></section>
-<section class="b"><div class="wrap">
+<section class="b" id="research"><div class="wrap">
 <div class="sh"><div><div class="lbl">04</div><h2>Research</h2></div><p>My own data analysis and the published evidence behind my work.</p></div>
 <div class="grid" id="g-res"></div></div></section>
 <section class="b"><div class="wrap">
@@ -118,7 +118,7 @@ const $=id=>document.getElementById(id),A='a/';
 const media=x=>x.vid?`<video src="${A}${x.vid}.mp4" poster="${A}${x.img}.jpg" controls playsinline preload="none" style="width:100%;aspect-ratio:4/3;object-fit:cover;background:#000;margin-bottom:12px"></video>`:x.img?`<img src="${A}${x.img}.jpg" alt="${x.n||x.t}" loading="lazy">`:'';
 const item=x=>`<article class="it">${media(x)}<div class="lbl">${x.tag||x.k||x.t}</div><h3>${x.n||x.t}</h3><p>${x.d}</p>${x.num?`<div class="n">${x.num}</div>`:''}${x.url?`<p style="margin-top:6px"><a href="${x.url}">${x.url.replace('https://','')}</a></p>`:''}</article>`;
 $('cs').innerHTML=Y.cases.map(c=>`<article class="case"><img src="${A}${c.img}.jpg" alt="${c.n}" loading="lazy"><div><div class="lbl"><b>${c.area}</b></div><h3>${c.n}</h3><dl><dt>Problem</dt><dd>${c.p}</dd><dt>What I did</dt><dd>${c.did}</dd><dt>Result</dt><dd class="r">${c.r}</dd></dl></div></article>`).join('');
-$('br').innerHTML=Y.brands.map(b=>`<article class="brand"><div><div class="lbl">${b.k}</div><h3>${b.n}</h3><div class="ar">${b.ar}</div><p>${b.p}</p></div><div class="ims">${b.im.map(i=>`<img src="${A}${i}.jpg" alt="${b.n} post" loading="lazy">`).join('')}</div></article>`).join('');
+$('br').innerHTML=Y.brands.map(b=>`<article class="brand"><div><div class="lbl">${b.k}</div><h3>${b.n}</h3><div class="ar">${b.ar}</div><p>${b.p}</p>${b.url?`<p><a href="${b.url}">Full case study →</a></p>`:''}</div><div class="ims">${b.im.map(i=>`<img src="${A}${i}.jpg" alt="${b.n} post" loading="lazy">`).join('')}</div></article>`).join('');
 $('g-ai').innerHTML=Y.builds.map(item).join('');$('g-res').innerHTML=Y.research.map(item).join('');$('g-web').innerHTML=Y.web.map(item).join('');$('g-biz').innerHTML=Y.biz.map(item).join('');
 $('g-ucf').innerHTML=Y.ucf.map(u=>item({...u,tag:u.t})).join('');
 </script>
