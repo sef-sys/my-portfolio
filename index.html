@@ -9,237 +9,187 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 
-<meta name="claude:search" content="A playful physics portfolio. Brand posts, AI builds, websites, stickers and the letters of a name fall into a sandy pit where visitors grab and throw them, shake the pile or tidy it into a neat grid. Below sits brand detail, experience and contact. Sand, ink black and tomato red.">
+<meta name="claude:search" content="A loud kinetic-type portfolio. Giant letters stretch and thicken as the cursor passes, brand work sits in full-bleed colour bands with sideways galleries, AI builds, research, websites and campus projects open from huge hover lists, and a deadpan section holds the CV. Cobalt blue, bone white and tomato red.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&family=Lalezar&display=swap" rel="stylesheet">
-<script>(()=>{const T=['sand','lemon','sky','mint','peach','lilac','paper'];let t=new URLSearchParams(location.search).get('theme');if(!T.includes(t)){try{t=localStorage.getItem('ya-theme')}catch(e){}}if(!T.includes(t))t='sky';if(t!=='sand')document.documentElement.dataset.t=t;window.THEMES=T})()</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Noto+Kufi+Arabic:wght@500;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--sand:#ecd9b0;--sand2:#e2c991;--ink:#16130f;--tom:#f0482a;--sea:#127a86;--bone:#fff8ea;--pop:#ffd45c}
-:root[data-t=lemon]{--sand:#fff27a;--sand2:#ffe03d;--ink:#151515;--tom:#ff3d2e;--sea:#0a6cff;--bone:#ffffff;--pop:#ff7ad9;--ex:#0a6cff;--exfg:#ffffff;--job:rgba(255,255,255,.16);--jobsub:#fff27a;--numline:#fff27a}
-:root[data-t=sky]{--sand:#a8e6ff;--sand2:#74d3ff;--ink:#0b1b33;--tom:#ff5a1f;--sea:#2251ff;--bone:#ffffff;--pop:#ffe14d;--ex:#ffe14d;--exfg:#0b1b33;--job:rgba(255,255,255,.6);--jobsub:#ff5a1f;--numline:#2251ff}
-:root[data-t=mint]{--sand:#bff7dc;--sand2:#93efc4;--ink:#0f2a1e;--tom:#ff4f79;--sea:#00a36c;--bone:#ffffff;--pop:#ffd23f;--ex:#ff4f79;--exfg:#ffffff;--job:rgba(255,255,255,.18);--jobsub:#ffe9a8;--numline:#ffffff}
-:root[data-t=peach]{--sand:#ffcfb2;--sand2:#ffb088;--ink:#2b1206;--tom:#ff2d55;--sea:#00a89a;--bone:#ffffff;--pop:#fff36b;--ex:#00a89a;--exfg:#ffffff;--job:rgba(255,255,255,.18);--jobsub:#fff36b;--numline:#fff36b}
-:root[data-t=lilac]{--sand:#e6d8ff;--sand2:#d0b9ff;--ink:#1d1036;--tom:#ff6b00;--sea:#7b3fff;--bone:#ffffff;--pop:#c6ff3d;--ex:#7b3fff;--exfg:#ffffff;--job:rgba(255,255,255,.16);--jobsub:#c6ff3d;--numline:#c6ff3d}
-:root[data-t=paper]{--sand:#fbfaf6;--sand2:#efede4;--ink:#111111;--tom:#ff3b1f;--sea:#2f5bff;--bone:#ffffff;--pop:#ffe14d;--ex:#ffe14d;--exfg:#111111;--job:rgba(255,255,255,.65);--jobsub:#ff3b1f;--numline:#111111}
+:root{color-scheme:light;--co:#1f3bff;--bone:#f4f0e6;--tom:#ff4b2b;--ink:#0d0d12}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-.ar{font-family:Lalezar,sans-serif;font-weight:400}
-.bo{font-family:"Bowlby One",Impact,sans-serif;font-weight:400}
+body{margin:0;background:var(--co);color:var(--bone);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:"Noto Kufi Arabic",sans-serif}
 a{color:inherit}
-button{font:inherit}
-:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
-.band{padding-block:clamp(40px,6vw,90px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,7vw,110px);padding-inline:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
+:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
-.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(3vw,16px);background:var(--ink);color:var(--bone)}
-.bar .nm{font-size:18px;margin-right:auto}
-.bar button,.bar a.b{background:var(--bone);color:var(--ink);border:0;border-radius:99px;padding:10px 18px;font-weight:800;cursor:pointer;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-.bar button.hot{background:var(--tom);color:#fff}
-.bar a.lk{color:var(--bone);font-size:15px}
+#cur{position:fixed;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--tom);pointer-events:none;z-index:100;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+#cur.big{width:80px;height:80px}
+@media (hover:none){#cur{display:none}}
+nav.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(5vw,16px);z-index:40;font-weight:800;font-variation-settings:"wdth" 75;font-size:18px;mix-blend-mode:difference;color:#fff}
+nav.top a{text-decoration:none}
 </style>
-<div class="bar"><span class="nm bo">YOUSEF ALHAMORI</span><button id="shake">Shake it</button><button id="tidy" class="hot">Tidy up for recruiters</button><a class="b" href="Yousef-AlHamori-Resume.pdf" download>Resume</a><style>.tp{display:flex;gap:6px;align-items:center}.tp button{width:26px;height:26px;min-height:0!important;padding:0!important;border-radius:50%!important;border:2px solid var(--bone)!important;cursor:pointer}.tp button[aria-pressed=true]{outline:3px solid var(--pop);outline-offset:2px}</style>
-<div class="tp" id="tp" role="group" aria-label="Colour scheme"></div>
-<script>(()=>{const C={sand:'#ecd9b0',lemon:'#ffe03d',sky:'#74d3ff',mint:'#93efc4',peach:'#ffb088',lilac:'#b99aff',paper:'#ffffff'};const tp=document.getElementById('tp');
-const set=t=>{if(t==='sand')delete document.documentElement.dataset.t;else document.documentElement.dataset.t=t;try{localStorage.setItem('ya-theme',t)}catch(e){}tp.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));window.SFX&&SFX.pop()};
-tp.innerHTML=THEMES.map(t=>`<button data-t="${t}" title="${t}" aria-label="${t} colours" style="background:${C[t]}"></button>`).join('');
-const cur=document.documentElement.dataset.t||'sand';tp.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===cur));tp.onclick=e=>{const b=e.target.closest('button');if(b)set(b.dataset.t)}})()</script></div>
+<div id="cur" aria-hidden="true"></div>
+<nav class="top"><a href="#top">YOUSEF ALHAMORI</a><span><a href="#work">BRANDS</a> · <a href="#ai">AI</a> · <a href="#research">RESEARCH</a> · <a href="#cv">CV</a> · <a href="#hi">HI</a></span></nav>
 
 <style>
-.pit{position:relative;height:calc(100svh - 68px);min-height:520px;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at 50% 120%,var(--sand2),var(--sand) 60%)}
-.pit .hint{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;width:min(92%,760px)}
-.pit .hint h1{font-size:clamp(34px,5.2vw,68px);line-height:1;margin:0 0 10px;color:var(--ink);opacity:.92}
-.pit .hint p{margin:0;font-size:clamp(16px,1.6vw,20px)}
-.it{position:absolute;left:0;top:0;will-change:transform;user-select:none;-webkit-user-drag:none;cursor:grab}
-.it:active{cursor:grabbing}
-.it.card{border:4px solid var(--bone);border-radius:10px;box-shadow:0 10px 24px rgba(22,19,15,.3);background:var(--bone)}
-.it.card img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;pointer-events:none}
-.it.st{border-radius:99px;padding:0 18px;display:flex;align-items:center;justify-content:center;font-weight:800;white-space:nowrap;box-shadow:0 6px 0 rgba(22,19,15,.25)}
-.it.lt{display:grid;place-items:center;color:var(--tom);font-family:"Bowlby One",sans-serif;line-height:1;text-shadow:4px 4px 0 var(--ink)}
-.pit.tidy .hint{opacity:0}
-.legend{position:absolute;right:12px;bottom:12px;background:var(--bone);border-radius:10px;padding:8px 12px;font-size:14px;max-width:270px;box-shadow:0 6px 0 rgba(22,19,15,.2)}
+.hero{min-height:100vh;min-height:100svh;overflow:hidden;display:grid;align-content:center;position:relative;overflow:hidden;padding-top:80px}
+.word{display:flex;justify-content:center;flex-wrap:nowrap;line-height:.82;font-size:clamp(56px,15.5vw,250px);font-weight:900;margin:0;user-select:none;position:relative;z-index:2}
+.word span{display:inline-block;font-variation-settings:"wdth" 72,"wght" 900;transition:font-variation-settings .25s ease-out,color .25s}
+.word.r2 span{color:var(--tom)}
+.sub{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-top:28px;position:relative;z-index:2}
+.sub p{max-width:34ch;margin:0;font-size:clamp(18px,1.8vw,24px);line-height:1.3}
+.seal{width:150px;height:150px;animation:spin 18s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float{position:absolute;width:clamp(90px,13vw,190px);border-radius:6px;box-shadow:0 20px 40px rgba(0,0,0,.35);z-index:1;transition:transform .4s ease-out}
+.float.f1{left:4%;top:16%;rotate:-9deg}.float.f2{right:6%;top:12%;rotate:8deg}.float.f3{left:12%;bottom:6%;rotate:6deg}.float.f4{right:14%;bottom:9%;rotate:-5deg}
+@media(max-width:700px){.float.f3,.float.f4{display:none}.float{opacity:.85}.hero{min-height:88svh}.seal{width:110px;height:110px;margin-left:auto}}
 </style>
-<section class="pit" id="pit" aria-label="Physics playground of brand work. Drag and throw the items.">
-<div class="hint"><h1 class="bo">Go on. Throw my work around.</h1><p>Drag anything. Tap a post to see the brand behind it.</p></div>
-<div class="legend" id="leg">Tip: tap a post to open it</div>
-</section>
+<header class="hero band" id="top">
+<img class="float f1" src="a/moss-snap.jpg" alt="" data-d="22"><img class="float f2" src="a/albaik-post1.jpg" alt="" data-d="-30"><img class="float f3" src="a/sadu-post2.jpg" alt="" data-d="18"><img class="float f4" src="a/moss-whisk.jpg" alt="" data-d="-16">
+<h1 class="word" id="w1" aria-label="Be delusional">BE</h1>
+<p class="word r2" id="w2" aria-hidden="true">DELUSIONAL</p>
+<div class="sub in"><p>I'm Yousef. I invent brands, publish my own research, build websites and run AI systems while I sleep. In Arabic and English.</p>
+<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><circle cx="100" cy="100" r="98" fill="var(--bone)"/><text font-size="16" font-weight="800" fill="var(--co)" letter-spacing="1.6"><textPath href="#c">JEDDAH • BRANDS • HIRE ME • JEDDAH • BRANDS • HIRE ME • </textPath></text><text x="100" y="114" text-anchor="middle" font-size="40" font-weight="900" fill="var(--tom)" font-family="Noto Kufi Arabic">يوسف</text></svg></div>
+</header>
 
 <style>
-.wk h2{font-size:clamp(34px,5vw,64px);line-height:1;margin:0 0 30px}
-.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,50px);padding:30px 0;border-top:4px solid var(--ink);align-items:start}
-.bk h3{font-size:clamp(36px,5vw,62px);line-height:1;margin:0}
-.bk .ar{font-size:clamp(28px,3vw,40px);display:block;color:var(--c)}
-.bk .k{display:inline-block;background:var(--ink);color:var(--bone);border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700;margin:10px 0}
-.bk .cp{font-weight:800;font-size:22px;margin:10px 0 6px;color:var(--c)}
-.bk p{margin:0 0 10px;max-width:56ch}
-.th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.th img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:4px solid var(--bone);box-shadow:0 8px 18px rgba(22,19,15,.2);cursor:zoom-in}
-.wide{grid-column:1/-1;aspect-ratio:auto!important}
-@media(max-width:760px){.bk{grid-template-columns:minmax(0,1fr)}}
+.mq{background:var(--bone);color:var(--ink);overflow:hidden;white-space:nowrap;padding:16px 0;font-weight:900;font-size:clamp(26px,4vw,52px);font-variation-settings:"wdth" 70;border-block:4px solid var(--ink)}
+.mq div{display:inline-block;animation:mq 40s linear infinite}
+.mq b{color:var(--tom);font-weight:900}
+@keyframes mq{to{transform:translateX(-50%)}}
 </style>
-<section class="wk band"><div class="in">
-<h2 class="bo">Brands in the pile</h2>
-<div id="bks"></div>
-</div></section>
+<div class="mq" aria-hidden="true"><div>NAMES <b>✶</b> LOGOS <b>✶</b> CAMPAIGNS <b>✶</b> <span class="ar">عربي</span> <b>✶</b> ENGLISH <b>✶</b> RESEARCH <b>✶</b> AI SYSTEMS <b>✶</b> WEBSITES <b>✶</b> DATA <b>✶</b> NAMES <b>✶</b> LOGOS <b>✶</b> CAMPAIGNS <b>✶</b> <span class="ar">عربي</span> <b>✶</b> ENGLISH <b>✶</b> RESEARCH <b>✶</b> AI SYSTEMS <b>✶</b> WEBSITES <b>✶</b> DATA <b>✶</b> </div></div>
 
 <style>
-.more{background:var(--bone)}
-.more h2{font-size:clamp(34px,5vw,64px);line-height:1;margin:0 0 8px}
-.more .ld{margin:0 0 24px;font-size:18px;max-width:60ch}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;margin-bottom:46px}
-.cd{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 0 rgba(22,19,15,.12);cursor:pointer;border:0;padding:0;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;transition:transform .2s}
-.cd:hover{transform:translateY(-4px) rotate(-.6deg)}
-.cd img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block}
-.cd div{padding:14px 16px 16px}
-.cd small{display:inline-block;background:var(--ink);color:var(--bone);border-radius:99px;padding:2px 10px;font-weight:700;font-size:13px}
-.cd b{display:block;font-size:20px;margin:8px 0 4px;line-height:1.2}
-.cd p{margin:0;font-size:15px;color:#4a443b}
-.cd em{display:block;font-style:normal;font-family:"Bowlby One",sans-serif;color:var(--tom);font-size:19px;margin-top:8px}
-#md video{width:100%;max-height:90vh;background:#000;border-radius:18px 0 0 18px}
+.brand{color:var(--fg)}
+.bh{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:30px;align-items:end;margin-bottom:28px}
+.bh h2{margin:0;font-size:clamp(64px,12vw,190px);line-height:.85;font-weight:900;font-variation-settings:"wdth" 68}
+.bh .ar{font-size:clamp(30px,4vw,58px);display:block;margin-top:8px;line-height:1.3}
+.bh p{margin:0 0 10px;font-size:clamp(17px,1.5vw,20px);max-width:44ch}
+.chip{display:inline-block;border:2px solid currentColor;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700;margin:0 6px 6px 0}
+.camp{font-weight:900;font-size:clamp(24px,3vw,40px);line-height:1.05;margin:0 0 12px;font-variation-settings:"wdth" 80}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.rail img{flex:none;height:clamp(300px,52vh,520px);width:auto;border-radius:8px;scroll-snap-align:start;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.ctl{display:flex;gap:10px;margin-top:12px}
+.ctl button{width:48px;height:48px;border-radius:50%;border:2px solid currentColor;background:none;color:inherit;font-size:22px;cursor:pointer;font-weight:900}
+.ctl button:hover{background:var(--fg);color:var(--bg)}
+@media(max-width:760px){.bh{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="more band"><div class="in">
-<style>
-.csx{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-bottom:56px}
-.cse{background:var(--bone);border-radius:18px;overflow:hidden;box-shadow:0 8px 0 rgba(22,19,15,.12)}
-.cse img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.cse div{padding:16px 18px 20px}.cse small{display:inline-block;background:var(--sea);color:#fff;border-radius:99px;padding:2px 10px;font-weight:700;font-size:13px}
-.cse h3{font-family:"Bowlby One",sans-serif;font-weight:400;font-size:22px;line-height:1.15;margin:10px 0 8px}
-.cse p{margin:0 0 8px;font-size:15px;color:#4a443b}.cse p b{color:var(--ink)}
-.cse .r{font-family:"Bowlby One",sans-serif;color:var(--tom);font-size:17px;line-height:1.3;margin:6px 0 0}
-</style>
-<h2 class="bo">Case studies</h2><p class="ld">Five kinds of work. The problem, what I did, what came of it.</p><div class="csx" id="c-cs"></div>
-<h2 class="bo">Built with AI</h2><p class="ld">Systems that run on their own, tools anyone can use, and edits I directed by prompt.</p><div class="cards" id="c-ai"></div>
-<h2 class="bo">Research</h2><p class="ld">My own data analysis and the published evidence behind my work.</p><div class="cards" id="c-res"></div>
-<h2 class="bo">Websites</h2><p class="ld">Built by hand, from hosting to SEO to the Google profile.</p><div class="cards" id="c-web"></div>
-<h2 class="bo">Business</h2><p class="ld">Pricing, plans, selling, stock and cash.</p><div class="cards" id="c-biz"></div>
-<h2 class="bo">Campus</h2><p class="ld">B.S. Marketing, University of Central Florida, December 2025, GPA 3.57.</p><div class="cards" id="c-ucf"></div>
-</div></section>
-<style>
-.ex{background:var(--ex,var(--ink));color:var(--exfg,var(--bone))}
-.ex h2{font-size:clamp(34px,5vw,64px);line-height:1;margin:0 0 24px}
-.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
-.job{background:var(--job,color-mix(in srgb,var(--ink) 88%,#fff));border-radius:14px;padding:18px}
-.job small{color:var(--jobsub,color-mix(in srgb,var(--tom) 55%,#fff));font-weight:700}
-.job b{display:block;font-size:20px;margin:4px 0 6px;line-height:1.2}
-.job p{margin:0;color:var(--exfg,#e6dccb);opacity:.88}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
-.nums div{border-top:4px solid var(--numline,var(--tom));padding-top:10px;color:var(--exfg,#e6dccb)}
-.nums b{display:block;font-family:"Bowlby One",sans-serif;font-weight:400;font-size:clamp(30px,4vw,52px);line-height:1.05;color:var(--exfg,var(--bone))}
-@media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="ex band"><div class="in">
-<h2 class="bo">Where I've been</h2>
-<div class="jobs">
-<div class="job"><small>Sept 2024 to Feb 2025</small><b>Marketing and Operations, Detailing For You, Orlando</b><p>Social content, competitor pricing, a subscription plan, flyers, local acquisition.</p></div>
-<div class="job"><small>Sept to Dec 2023</small><b>Seller, Water Network Solutions, Jeddah</b><p>Ran the store floor end to end: consultative selling, the register and cash deposits, buying stock, and tracking inventory so restocking followed what actually sold.</p></div>
-<div class="job"><small>Mar 2023 to Jan 2024</small><b>Team member, Chick-fil-A, Orlando</b><p>A 9 person team doing about 200 orders an hour.</p></div>
-<div class="job"><small>Ongoing</small><b>Opti research</b><p>My research page for Saudi small businesses. 51,000+ views on Instagram, Facebook and TikTok since October 2026.</p></div>
+<main id="work"></main>
 
-<div class="job"><small>December 2025</small><b>B.S. Marketing, University of Central Florida</b><p>GPA 3.57. Excel, PowerPoint, Canva, Tableau, Qualtrics, Sawtooth.</p></div>
+<style>
+.lst{color:var(--fg);background:var(--bg)}
+.lst h2{margin:0 0 6px;font-size:clamp(60px,11vw,170px);line-height:.85;font-weight:900;font-variation-settings:"wdth" 68}
+.lst .lede{margin:0 0 30px;font-size:clamp(17px,1.5vw,21px);max-width:52ch}
+.row{border-top:2px solid currentColor;cursor:pointer}
+.row:last-child{border-bottom:2px solid currentColor}
+.row .h{display:grid;grid-template-columns:clamp(64px,9vw,120px) minmax(0,1fr) auto;gap:clamp(12px,2vw,24px);align-items:center;padding:14px 0}
+.row .tb{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;transform:rotate(-3deg);transition:transform .3s;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.row:nth-child(even) .tb{transform:rotate(3deg)}.row:hover .tb,.row.open .tb{transform:rotate(0) scale(1.06)}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 18px;margin:0 0 24px;scrollbar-width:thin}
+.strip img{height:clamp(150px,22vw,280px);width:auto;border-radius:10px;flex:none;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .25s}.strip img:hover{transform:translateY(-6px) rotate(-1deg)}
+.row .nm{font-size:clamp(28px,5vw,70px);font-weight:900;line-height:.95;font-variation-settings:"wdth" 70;transition:font-variation-settings .35s,color .2s}
+.row:hover .nm,.row.open .nm{font-variation-settings:"wdth" 118;color:var(--acc)}
+.row .tg{font-weight:700;font-size:15px;text-align:right}
+.row .bd{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;padding:0 0 24px}
+.row.open .bd{display:grid}
+.row .bd p{margin:0 0 10px;font-size:18px;max-width:52ch}
+.row .bd .num{font-weight:900;font-size:clamp(28px,4vw,48px);font-variation-settings:"wdth" 75;color:var(--acc)}
+.row .bd img,.row .bd video{width:100%;max-height:520px;object-fit:contain;border-radius:8px;background:rgba(0,0,0,.2)}
+.row .more{display:flex;gap:8px;margin-top:8px}.row .more img{width:31%;height:auto}
+#pv{position:fixed;left:0;top:0;width:260px;pointer-events:none;z-index:50;border-radius:8px;opacity:0;transition:opacity .2s;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+@media (hover:none),(max-width:760px){#pv{display:none}.row .bd{grid-template-columns:minmax(0,1fr)}}
+</style>
+<img id="pv" alt="" aria-hidden="true">
+<section class="lst band" id="ai" style="--bg:#0d0d12;--fg:#f4f0e6;--acc:#9be15d"><div class="in"><h2>BUILT WITH AI</h2><p class="lede">Systems that run on their own, tools anyone can use, and edits I directed by prompt. Hover for a peek, click to open.</p><div id="l-ai"></div></div></section>
+<section class="lst band" id="research" style="--bg:#ff4b2b;--fg:#0d0d12;--acc:#f4f0e6"><div class="in"><h2>RESEARCH</h2><p class="lede">My own data analysis, and the published evidence behind everything I make.</p><div id="l-res"></div></div></section>
+<section class="lst band" id="web" style="--bg:#f4f0e6;--fg:#0d0d12;--acc:#1f3bff"><div class="in"><h2>WEBSITES</h2><p class="lede">Built by hand: hosting, WordPress, Elementor, SEO, Google profile.</p><div id="l-web"></div></div></section>
+<section class="lst band" id="biz" style="--bg:#0d0d12;--fg:#f4f0e6;--acc:#ffb703"><div class="in"><h2>BUSINESS</h2><p class="lede">Pricing a startup, running a store.</p><div id="l-biz"></div></div></section>
+<section class="lst band" id="ucf" style="--bg:#1f3bff;--fg:#f4f0e6;--acc:#ffd84d"><div class="in"><h2>CAMPUS</h2><p class="lede">B.S. Marketing, University of Central Florida, December 2025, GPA 3.57.</p><div id="l-ucf"></div></div></section>
+<style>
+.cv{background:var(--bone);color:var(--ink)}
+.cv h2{font-size:clamp(40px,6vw,88px);line-height:.9;margin:0 0 6px;font-weight:900;font-variation-settings:"wdth" 70}
+.cv .note{font-size:18px;margin:0 0 30px;color:#555}
+.rows{display:grid;gap:0;border-top:3px solid var(--ink)}
+.r{display:grid;grid-template-columns:12em minmax(0,1fr) minmax(0,1.3fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--ink);transition:background .2s,padding .2s}
+.r:hover{background:var(--co);color:var(--bone);padding-inline:14px}
+.r b{font-size:20px;font-variation-settings:"wdth" 85}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.nums div{border-top:6px solid var(--tom);padding-top:10px}
+.nums b{display:block;font-size:clamp(40px,5vw,70px);font-weight:900;line-height:1;font-variation-settings:"wdth" 70}
+@media(max-width:760px){.r{grid-template-columns:minmax(0,1fr);gap:4px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="cv band" id="cv"><div class="in">
+<h2>The boring but important bit.</h2><p class="note">Recruiters, this one's for you. No animations here. Okay, one.</p>
+<div class="rows">
+<div class="r"><span>Sept 2024 to Feb 2025</span><b>Marketing and Operations, Detailing For You, Orlando</b><span>Social content, competitor pricing, a subscription plan, flyers, local acquisition.</span></div>
+<div class="r"><span>Sept to Dec 2023</span><b>Seller, Water Network Solutions, Jeddah</b><span>Ran the store floor end to end: consultative selling, the register and cash deposits, buying stock, and tracking inventory so restocking followed what actually sold.</span></div>
+<div class="r"><span>Mar 2023 to Jan 2024</span><b>Team member, Chick-fil-A, Orlando</b><span>A 9 person team doing about 200 orders an hour.</span></div>
+<div class="r"><span>Ongoing</span><b>Opti research</b><span>My research page for Saudi small businesses. 51,000+ views on Instagram, Facebook and TikTok since October 2026.</span></div>
+
+<div class="r"><span>December 2025</span><b>B.S. Marketing, University of Central Florida</b><span>GPA 3.57. Excel, PowerPoint, Canva, Tableau, Qualtrics, Sawtooth. Arabic and English, native.</span></div>
 </div>
-<div class="nums"><div><b>51K+</b>organic views on Opti, zero ads</div><div><b>+25%</b>card spending in payday week, my SAMA analysis</div><div><b>2,105</b>Google profile views for WNS, up 123%</div><div><b>2</b>native languages, Arabic and English</div></div>
+<div class="nums"><div><b>+5.38%</b>my AI-run trading sim, 29 days</div><div><b>51K+</b>organic views on Opti, zero ads</div><div><b>+25%</b>card spending in payday week, from my SAMA data analysis</div><div><b>2</b>native languages</div></div>
 </div></section>
 
 <style>
-.hi{background:var(--tom);color:var(--bone);text-align:center}
-.hi h2{font-size:clamp(40px,7vw,96px);line-height:.95;margin:0 0 16px}
-.hi .m{font-size:clamp(24px,4vw,46px);font-weight:800;word-break:break-all}
-.hi p{margin:8px 0}
+.hi{background:var(--tom);color:var(--ink);text-align:center}
+.hi p{margin:0 0 10px;font-size:20px;font-weight:700}
+.hi a.m{display:block;font-size:clamp(30px,7vw,110px);font-weight:900;line-height:1;text-decoration:none;font-variation-settings:"wdth" 70;word-break:break-all;transition:font-variation-settings .4s}
+.hi a.m:hover{font-variation-settings:"wdth" 125;color:var(--bone)}
+.hi .ln{margin-top:20px;font-weight:700}
 </style>
-<footer class="hi band" id="hi"><h2 class="bo">Catch me.</h2><p class="m"><a href="mailto:yalhamori@gmail.com">yalhamori@gmail.com</a></p><p><a href="https://www.linkedin.com/in/yousefalhamori">linkedin.com/in/yousefalhamori</a> · Jeddah, Saudi Arabia · <span class="ar">يوسف الحموري</span></p></footer>
-
-<style>
-#md{position:fixed;inset:0;background:rgba(22,19,15,.75);display:none;place-items:center;z-index:60;padding:16px}
-#md.on{display:grid}
-#md .box{background:var(--bone);border-radius:18px;max-width:760px;width:100%;max-height:90vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0}
-#md img{width:100%;height:100%;object-fit:cover;border-radius:18px 0 0 18px;max-height:90vh}
-#md .tx{padding:22px}
-#md h3{font-size:36px;line-height:1;margin:0 0 4px}
-#md .x{float:right;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bone);font-size:22px;cursor:pointer}
-@media(max-width:640px){#md .box{grid-template-columns:minmax(0,1fr)}#md img{border-radius:18px 18px 0 0;max-height:46vh}}
-</style>
-<div id="md" role="dialog" aria-modal="true" aria-label="Brand detail"><div class="box"><img alt=""><div class="tx"><button class="x" aria-label="Close">×</button><div id="mdt"></div></div></div></div>
+<footer class="hi band" id="hi"><p>Delusional enough to start. Serious enough to finish.</p><a class="m" href="mailto:yalhamori@gmail.com">yalhamori@gmail.com</a>
+<p class="ln"><a href="https://www.linkedin.com/in/yousefalhamori">linkedin.com/in/yousefalhamori</a> · Jeddah, Saudi Arabia · <span class="ar">يوسف الحموري</span></p></footer>
 
 <script src="y.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
 <script>
 {
-const BR={
-sadu:{url:'https://www.yousefalhamori.com/work/sadu/',n:'Sadu House',ar:'بيت السدو',c:'#7E1F23',k:'Brand I invented · Oud and fragrance',cp:'The Pattern Gift',cpa:'هدية بنقشة',p:'Scent is invisible on a phone screen, so every Sadu weave pattern becomes a person on your gift list. I built the name, the woven-band logo, the board, the launch grid and the ads.',im:['sadu-post1','sadu-post2','sadu-post3'],w:'sadu-board'},
-moss:{url:'https://www.yousefalhamori.com/work/moss/',n:'MOSS',ar:'موس',c:'#3f5a2a',k:'Brand I invented · Cookie and matcha bar',cp:'The 9th Is On Us',cpa:'التاسعة علينا',p:'Eight stamps, the ninth iced matcha is free. I built the wordmark, the box, the cups, the loyalty card, the menu, the receipt and a month of posts.',im:['moss-whisk','moss-snap','moss-box'],w:'moss-pack'},
-albaik:{url:'https://www.yousefalhamori.com/work/albaik/',n:'ALBAIK',ar:'البيك',c:'#c92a1c',k:'Real brand · Unsolicited concept, not affiliated',cp:'Halftime Box',cpa:'بوكس الشوط',p:'Order at kickoff, eat at halftime. I kept the real logo and moved the brand into a stadium at night, with a box that opens like a ticket.',im:['albaik-post1','albaik-post2','albaik-post3'],w:'albaik-board'}};
-document.getElementById('bks').innerHTML=Object.values(BR).map(b=>`<article class="bk" style="--c:${b.c}"><div><h3 class="bo">${b.n}</h3><span class="ar">${b.ar}</span><span class="k">${b.k}</span><p class="cp">${b.cp} <span class="ar" style="display:inline;font-size:24px">${b.cpa}</span></p><p>${b.p}</p>${b.url?`<p><a href="${b.url}" style="font-weight:800;color:var(--c)">Full case study →</a></p>`:''}</div>
-<div class="th">${b.im.map(i=>`<img src="a/${i}.jpg" alt="${b.n} post" loading="lazy">`).join('')}<img class="wide" src="a/${b.w}.jpg" alt="${b.n} brand board" loading="lazy"></div></article>`).join('');
-
-const pit=document.getElementById('pit'),md=document.getElementById('md');
-const ALL={};let ci=0;
-const card=(x,id)=>{const k='x'+(ci++);ALL[k]=x;return `<button class="cd" data-x="${k}"><img src="a/${x.img||'opti-site'}.jpg" alt="" loading="lazy"><div><small>${x.tag||x.k||x.t}</small><b>${x.n||x.t}</b><p>${x.d}</p>${x.num?`<em>${x.num}</em>`:''}</div></button>`};
-document.getElementById('c-cs').innerHTML=Y.cases.map(c=>`<article class="cse"><img src="a/${c.img}.jpg" alt="${c.n}" loading="lazy"><div><small>${c.area}</small><h3>${c.n}</h3><p><b>Problem:</b> ${c.p}</p><p><b>What I did:</b> ${c.did}</p><p class="r">${c.r}</p></div></article>`).join('');
-document.getElementById('c-ai').innerHTML=Y.builds.map(card).join('');document.getElementById('c-res').innerHTML=Y.research.map(card).join('');
-document.getElementById('c-web').innerHTML=Y.web.map(card).join('');document.getElementById('c-biz').innerHTML=Y.biz.map(card).join('');document.getElementById('c-ucf').innerHTML=Y.ucf.map(x=>card({...x,tag:x.t})).join('');
-function openItem(x){const box=md.querySelector('.box'),old=box.querySelector('img,video');const m=x.vid?Object.assign(document.createElement('video'),{src:'a/'+x.vid+'.mp4',poster:'a/'+x.img+'.jpg',controls:true,playsInline:true}):Object.assign(document.createElement('img'),{src:'a/'+(x.img||'opti-site')+'.jpg',alt:''});old.replaceWith(m);
- document.getElementById('mdt').innerHTML=`<h3 class="bo">${x.n||x.t}</h3><p><b>${x.tag||x.k||x.t}</b></p><p>${x.d}</p>${x.num?`<p class="bo" style="color:var(--tom);font-size:22px">${x.num}</p>`:''}${x.url?`<p><a href="${x.url}">${x.url.replace('https://','')}</a></p>`:''}`;md.classList.add('on');SFX.pop();md.querySelector('.x').focus()}
-document.querySelector('.more').onclick=e=>{const c=e.target.closest('.cd');if(c)openItem(ALL[c.dataset.x])};
-const BY={};Y.builds.concat(Y.web).forEach(x=>BY[x.img]=x);
-
-function openBrand(k,src){const b=BR[k];{const box=md.querySelector('.box'),old=box.querySelector('img,video');if(old.tagName==='VIDEO')old.replaceWith(Object.assign(document.createElement('img'),{alt:''}))}md.querySelector('img').src=src||'a/'+b.im[0]+'.jpg';SFX.pop();
- document.getElementById('mdt').innerHTML=`<h3 class="bo">${b.n}</h3><p class="ar" style="font-size:28px;margin:0;color:${b.c}">${b.ar}</p><p><b>${b.k}</b></p><p><b>${b.cp}</b> <span class="ar">${b.cpa}</span></p><p>${b.p}</p>${b.url?`<p><a href="${b.url}"><b>Full case study →</b></a></p>`:''}`;md.classList.add('on');md.querySelector('.x').focus()}
-md.onclick=e=>{if(e.target===md||e.target.closest('.x')){md.classList.remove('on');md.querySelector('video')?.pause();SFX.close()}};
-addEventListener('keydown',e=>{if(e.key==='Escape')md.classList.remove('on')});
-document.querySelector('.wk').onclick=e=>{const im=e.target.closest('.th img');if(!im)return;const k=Object.keys(BR).find(k=>im.src.includes(k));openBrand(k,im.src)};
-
-{const sb=SFX.button();sb.style.cssText='background:#fff8ea;color:#16130f;border:0;border-radius:99px;padding:10px 18px;font-weight:800;cursor:pointer;font-size:15px;min-height:44px';document.querySelector('.bar').insertBefore(sb,document.getElementById('shake'))}
-const small=innerWidth<700,cw=small?96:132;
-const items=[
-...['sadu-post1','moss-snap','albaik-post1','sadu-post3','moss-whisk','albaik-post2','moss-box','sadu-post2'].map(s=>({t:'card',s,w:s==='sadu-post2'?cw*.8:cw,h:s==='sadu-post2'?cw*1.42:cw*1.25})),
-...['b-sim','b-puzzle','wns-home','font-poster','wrapped','b-hq'].map(s=>({t:'card',s,w:s==='wns-home'||s==='wrapped'?cw*1.3:cw,h:s==='wns-home'?cw*1.0:s==='wrapped'?cw*1.18:cw*1.25})),
-...[['Jeddah','var(--sea)','#fff'],['Arabic + English','var(--ink)','var(--bone)'],['GPA 3.57','var(--bone)','var(--ink)'],['51K+ views','var(--tom)','#fff'],['+5.38% AI sim','var(--sea)','#fff'],['WordPress + SEO','var(--bone)','var(--ink)'],['be delusional','var(--pop)','var(--ink)'],['UCF 2025','var(--bone)','var(--ink)'],['Hire me','var(--tom)','#fff'],['يوسف','var(--ink)','var(--pop)']].map(([x,b,f])=>({t:'st',x,b,f,w:Math.max(90,x.length*(small?9:11)+40),h:small?40:48})),
-...'YOUSEF'.split('').map(x=>({t:'lt',x,w:small?52:84,h:small?58:94}))];
-const els=items.map(it=>{const d=document.createElement('div');d.className='it '+it.t;d.style.width=it.w+'px';d.style.height=it.h+'px';
- if(it.t==='card'){d.innerHTML=`<img src="a/${it.s}.jpg" alt="" draggable="false" style="object-position:top">`;if(BY[it.s])d.dataset.b=it.s;else d.dataset.k=it.s.split('-')[0]}
- else if(it.t==='st'){d.textContent=it.x;d.style.background=it.b;d.style.color=it.f;d.style.fontSize=(small?15:18)+'px';if(it.x==='يوسف')d.classList.add('ar');if(it.x==='Hire me')d.dataset.hire=1}
- else{d.textContent=it.x;d.style.fontSize=(small?56:92)+'px'}
- pit.append(d);return d});
-
-let W=pit.clientWidth,H=pit.clientHeight;
-function gridTargets(){const pad=small?10:16;const order=[...items.keys()].sort((a,b)=>({lt:0,card:1,st:2}[items[a].t]-{lt:0,card:1,st:2}[items[b].t]));
- const rows=[];let row=[],rw=0;order.forEach(i=>{const it=items[i];if(row.length&&(rw+it.w+pad>W-pad*2||items[row[0]].t!==it.t&&items[row[0]].t==='lt')){rows.push(row);row=[];rw=0}row.push(i);rw+=it.w+pad});rows.push(row);
- const out=[];let y=pad+12;rows.forEach(r=>{const tw=r.reduce((a,i)=>a+items[i].w,0)+pad*(r.length-1);let x=(W-tw)/2;const rh=Math.max(...r.map(i=>items[i].h));r.forEach(i=>{out[i]={x:x+items[i].w/2,y:y+rh/2};x+=items[i].w+pad});y+=rh+pad});return out}
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const place=(el,x,y,a=0,w,h)=>el.style.transform=`translate(${x-w/2}px,${y-h/2}px) rotate(${a}rad)`;
-if(still||!window.Matter){pit.classList.add('tidy');pit.style.height='auto';pit.style.touchAction='auto';const g=gridTargets();let mh=0;items.forEach((it,i)=>{place(els[i],g[i].x,g[i].y,0,it.w,it.h);mh=Math.max(mh,g[i].y+it.h/2)});pit.style.height=(mh+30)+'px';
- els.forEach(e=>e.addEventListener('click',()=>{if(e.dataset.b)openItem(BY[e.dataset.b]);else if(e.dataset.k)openBrand(e.dataset.k,e.querySelector('img').src);if(e.dataset.hire)document.getElementById('hi').scrollIntoView()}));
- document.getElementById('shake').hidden=true;document.getElementById('tidy').hidden=true}
-else{
-const {Engine,Runner,Bodies,Body,Composite,Mouse,MouseConstraint,Events}=Matter;
-const eng=Engine.create();eng.gravity.y=1.1;
-let walls=[];function mkWalls(){Composite.remove(eng.world,walls);const t=200;walls=[Bodies.rectangle(W/2,H+t/2,W*3,t,{isStatic:true}),Bodies.rectangle(-t/2,H/2,t,H*4,{isStatic:true}),Bodies.rectangle(W+t/2,H/2,t,H*4,{isStatic:true}),Bodies.rectangle(W/2,-H*1.5-t/2,W*3,t,{isStatic:true})];Composite.add(eng.world,walls)}
-mkWalls();
-const bodies=items.map((it,i)=>{const x=40+Math.random()*(W-80),y=-80-i*55;
- const o={restitution:.35,friction:.4,frictionAir:.012,angle:(Math.random()-.5)*.8,chamfer:{radius:it.t==='st'?it.h/2-1:8}};
- return Bodies.rectangle(x,y,it.w,it.h,o)});
-Composite.add(eng.world,bodies);
-const mouse=Mouse.create(pit);mouse.element.removeEventListener('mousewheel',mouse.mousewheel);mouse.element.removeEventListener('DOMMouseScroll',mouse.mousewheel);mouse.element.removeEventListener('wheel',mouse.mousewheel);
-const mc=MouseConstraint.create(eng,{mouse,constraint:{stiffness:.2,render:{visible:false}}});Composite.add(eng.world,mc);
-let down=null;
-pit.addEventListener('pointerdown',e=>down={x:e.clientX,y:e.clientY,t:performance.now()});
-pit.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);const quick=performance.now()-down.t<350;down=null;
- if(moved>6||!quick)return;const hit=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList?.contains('it'));if(!hit)return;
- if(hit.dataset.b)openItem(BY[hit.dataset.b]);else if(hit.dataset.k)openBrand(hit.dataset.k,hit.querySelector('img').src);else if(hit.dataset.hire)document.getElementById('hi').scrollIntoView({behavior:'smooth'})});
-let tidy=false,anim=null;
-const runner=Runner.create();Runner.run(runner,eng);
-Events.on(eng,'collisionStart',ev=>{let m=0;ev.pairs.forEach(p=>{const v=Math.hypot(p.bodyA.velocity.x-p.bodyB.velocity.x,p.bodyA.velocity.y-p.bodyB.velocity.y);if(v>m)m=v});if(m>4)SFX.thud(Math.min(1,m/18))});
-(function loop(){if(anim){const k=Math.min(1,(performance.now()-anim.t0)/700),e=1-(1-k)**3;bodies.forEach((b,i)=>{const s=anim.from[i],g=anim.to[i];Body.setPosition(b,{x:s.x+(g.x-s.x)*e,y:s.y+(g.y-s.y)*e});Body.setAngle(b,s.a*(1-e))});if(k>=1)anim=null}
- bodies.forEach((b,i)=>place(els[i],b.position.x,b.position.y,b.angle,items[i].w,items[i].h));requestAnimationFrame(loop)})();
-const tb=document.getElementById('tidy');
-tb.onclick=()=>{tidy=!tidy;tidy?SFX.chime():SFX.whoosh();pit.classList.toggle('tidy',tidy);tb.textContent=tidy?'Mess it up again':'Tidy up for recruiters';
- if(tidy){bodies.forEach(b=>Body.setStatic(b,true));anim={t0:performance.now(),from:bodies.map(b=>({x:b.position.x,y:b.position.y,a:b.angle})),to:gridTargets()}}
- else{anim=null;bodies.forEach(b=>{Body.setStatic(b,false);Body.setVelocity(b,{x:(Math.random()-.5)*14,y:-6-Math.random()*8});Body.setAngularVelocity(b,(Math.random()-.5)*.3)})}};
-document.getElementById('shake').onclick=()=>{SFX.whoosh();if(tidy)tb.click();bodies.forEach(b=>{Body.setVelocity(b,{x:(Math.random()-.5)*24,y:-14-Math.random()*14});Body.setAngularVelocity(b,(Math.random()-.5)*.4)})};
-const ro=new ResizeObserver(()=>{W=pit.clientWidth;H=pit.clientHeight;mkWalls();bodies.forEach(b=>{if(b.position.x>W-20)Body.setPosition(b,{x:W-60,y:b.position.y})});if(tidy)anim={t0:performance.now(),from:bodies.map(b=>({x:b.position.x,y:b.position.y,a:0})),to:gridTargets()}});ro.observe(pit);
-}
+const B=[
+{id:'sadu',n:'SADU HOUSE',ar:'بيت السدو',bg:'#7E1F23',fg:'#F3ECE1',tag:'Brand I invented · Oud and fragrance',camp:'The Pattern Gift',camp_ar:'هدية بنقشة',
+ p:'Scent is invisible on a screen. So every Sadu weave pattern becomes a person on your gift list: Shajarah for the elder, Uwairjan for the friend, Mthalath for the one who builds.',
+ chips:['Name','Logo','Brand board','Launch grid','AR + EN ads'],imgs:['sadu-post1','sadu-post2','sadu-post3','sadu-story','sadu-board','sadu-grid']},
+{id:'moss',n:'MOSS',ar:'موس',bg:'#2E3B22',fg:'#E9F0D8',tag:'Brand I invented · Cookie and matcha bar',camp:'The 9th Is On Us',camp_ar:'التاسعة علينا',
+ p:'Eight stamps, the ninth iced matcha is free. I built the wordmark, the box, the cups, the loyalty card, the menu, the receipt and a month of posts.',
+ chips:['Wordmark','Packaging','Loyalty card','Menu','Month of posts'],imgs:['moss-whisk','moss-snap','moss-box','moss-corniche','moss-pack','moss-board','moss-mood']},
+{id:'albaik',n:'ALBAIK',ar:'البيك',bg:'#D52B1E',fg:'#FFF4E0',tag:'Real brand · Unsolicited concept, not affiliated',camp:'Halftime Box',camp_ar:'بوكس الشوط',
+ p:'Order at kickoff, eat at halftime. I kept the real logo and moved the brand into a stadium at night: red seats, floodlights, a scoreboard that reads hunger 0.',
+ chips:['Night Match direction','Box design','Scoreboard post','Launch grid'],imgs:['albaik-post1','albaik-post2','albaik-post3','albaik-board','albaik-grid']},
+{id:'wahm',n:'WAHM',ar:'وهم',bg:'#1A1A1A',fg:'#E5E4E0',tag:'Brand I invented · Eyewear',camp:'Glasses shown like art',camp_ar:'',
+ p:'WAHM means illusion. Every image is a gallery set: a sand dune frozen inside a concrete hall, a stone camel with a robot arm holding up the sunglasses, still faces, no smiles. Statement frames up front, a thin steel line for every day.',
+ chips:['Name','Art direction','Frame range','Steel line','Pebble case','Brand board'],imgs:['wahm-hero','wahm-installation','wahm-editorial','wahm-lineup','wahm-steel','wahm-steeleditorial','wahm-pack','wahm-board']}];
+document.getElementById('work').innerHTML=B.map(b=>`<section class="brand band" id="${b.id}" style="background:${b.bg};--fg:${b.fg};--bg:${b.bg}"><div class="in">
+<div class="bh"><h2>${b.n}<span class="ar">${b.ar}</span></h2><div><span class="chip">${b.tag}</span><p class="camp">${b.camp} <span class="ar">${b.camp_ar}</span></p><p>${b.p}</p><div>${b.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div></div>
+<div class="rail" tabindex="0" aria-label="${b.n} work">${b.imgs.map(i=>`<img src="a/${i}.jpg" alt="${b.n} work" loading="lazy">`).join('')}</div>
+<div class="ctl"><button data-d="-1" aria-label="Previous">←</button><button data-d="1" aria-label="Next">→</button></div></div></section>`).join('');
+const media=x=>x.vid?`<video src="a/${x.vid}.mp4" poster="a/${x.img}.jpg" controls playsinline preload="none"></video>`:x.img?`<img src="a/${x.img}.jpg" alt="${x.n||x.t}" loading="lazy">`:'';
+const rows=(id,arr,f)=>document.getElementById(id).innerHTML=arr.map(x=>{const r=f(x);return `<div class="row" data-img="${x.img||''}" tabindex="0" role="button" aria-expanded="false"><div class="h">${x.img?`<img class="tb" src="a/${x.img}.jpg" alt="" loading="lazy">`:'<span></span>'}<span class="nm">${r.n}</span><span class="tg">${r.tag}</span></div><div class="bd"><div><p>${x.d}</p>${r.num?`<div class="num">${r.num}</div>`:''}${x.url?`<p><a href="${x.url}">${x.url.replace('https://','')}</a></p>`:''}</div><div>${media(x)}${x.more?`<div class="more">${x.more.map(m=>`<img src="a/${m}.jpg" alt="" loading="lazy">`).join('')}</div>`:''}</div></div></div>`}).join('');
+const strip=(id,arr)=>{const el=document.getElementById(id),d=document.createElement('div');d.className='strip';d.innerHTML=arr.flatMap(x=>[x.img,...(x.more||[])]).filter(Boolean).map(m=>`<img src="a/${m}.jpg" alt="" loading="lazy" data-go="${m}">`).join('');el.before(d);d.onclick=e=>{const g=e.target.dataset.go;if(!g)return;const r=[...el.querySelectorAll('.row')].find(r=>r.innerHTML.includes('a/'+g+'.jpg'));if(r){if(!r.classList.contains('open'))r.click();r.scrollIntoView({behavior:'smooth',block:'start'})}}};
+rows('l-ai',Y.builds,x=>({n:x.n,tag:x.tag,num:x.num}));rows('l-res',Y.research,x=>({n:x.t,tag:x.k}));rows('l-web',Y.web,x=>({n:x.n,tag:x.tag,num:x.num}));rows('l-biz',Y.biz,x=>({n:x.n,tag:x.tag,num:x.num}));rows('l-ucf',Y.ucf,x=>({n:x.n,tag:x.t}));strip('l-ai',Y.builds);strip('l-res',Y.research);strip('l-web',Y.web);strip('l-biz',Y.biz);strip('l-ucf',Y.ucf);
+const pv=document.getElementById('pv');
+document.addEventListener('pointerover',e=>{const r=e.target.closest('.row');if(r&&!r.classList.contains('open')&&r.dataset.img){if(pv.dataset.cur!==r.dataset.img){pv.src='a/'+r.dataset.img+'.jpg';pv.dataset.cur=r.dataset.img;SFX.tap()}pv.style.opacity=1}else pv.style.opacity=0});
+addEventListener('pointermove',e=>{pv.style.transform=`translate(${e.clientX+24}px,${e.clientY-120}px) rotate(-4deg)`});
+const tog=r=>{const o=r.classList.toggle('open');r.setAttribute('aria-expanded',o);pv.style.opacity=0;o?SFX.pop():SFX.close()};
+document.addEventListener('click',e=>{if(e.target.closest('.bd a,.bd video'))return;const r=e.target.closest('.row');if(r)tog(r)});
+document.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('.row');if(r&&(e.key==='Enter'||e.key===' ')&&e.target===r){e.preventDefault();tog(r)}});
+SFX.button('background:#f4f0e6;color:#0d0d12;font-family:Archivo,sans-serif;font-weight:800');
+document.querySelectorAll('.ctl').forEach(c=>c.onclick=e=>{const d=+e.target.closest('button')?.dataset.d;if(!d)return;SFX.whoosh();const r=c.previousElementSibling;r.scrollBy({left:d*r.clientWidth*.7,behavior:'smooth'})});
+document.querySelectorAll('.rail').forEach(r=>r.addEventListener('scroll',()=>SFX.whoosh(),{passive:true}));
+document.querySelectorAll('.rail').forEach(r=>r.addEventListener('keydown',e=>{if(e.key==='ArrowRight')r.scrollBy({left:300,behavior:'smooth'});if(e.key==='ArrowLeft')r.scrollBy({left:-300,behavior:'smooth'})}));
+const split=id=>{const el=document.getElementById(id);el.innerHTML=[...el.textContent].map(c=>`<span>${c}</span>`).join('')};split('w1');split('w2');
+const letters=[...document.querySelectorAll('.word span')];const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cur=document.getElementById('cur');let mx=-999,my=-999,raf;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';if(!raf)raf=requestAnimationFrame(frame)});
+document.addEventListener('pointerover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,.rail img')));
+const floats=[...document.querySelectorAll('.float')];
+let lastK=0;function frame(){raf=0;if(still)return;
+ for(const s of letters){const r=s.getBoundingClientRect();const d=Math.hypot(r.left+r.width/2-mx,r.top+r.height/2-my);const k=Math.max(0,1-d/380);
+  s.style.fontVariationSettings=`"wdth" ${Math.round(72+53*k)},"wght" ${Math.round(900-750*k)}`;if(k>.85&&s!==lastK&&mx>-999){lastK=s;SFX.type()}}
+ const cx=mx/innerWidth-.5,cy=my/innerHeight-.5;for(const f of floats){const d=+f.dataset.d;f.style.transform=`translate(${cx*d}px,${cy*d}px)`}}
+if(!still){let t=0;const idle=()=>{if(mx>-999)return;t+=.012;mx=innerWidth*(.5+.42*Math.sin(t));my=innerHeight*.45;frame();mx=-999;requestAnimationFrame(idle)};idle()}
 }
 </script>
 </body></html>

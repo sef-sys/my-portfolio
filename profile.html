@@ -58,7 +58,7 @@ a{color:inherit}
 <div class="scr" id="scr">
 <div class="hd"><b>yousef.alhamori</b><span></span></div>
 <div class="pro"><div class="av"><div>Y</div></div>
-<div class="st"><div><b>3</b><span>brands</span></div><div><b>9</b><span>AI builds</span></div><div><b>51K+</b><span>views</span></div></div></div>
+<div class="st"><div><b>4</b><span>brands</span></div><div><b>9</b><span>AI builds</span></div><div><b>51K+</b><span>views</span></div></div></div>
 <div class="bio"><b>Yousef AlHamori <span class="ar">يوسف الحموري</span></b><br><span class="cat">Marketer · researcher · builder · Jeddah</span><br>Brands, my own research, websites and AI systems. Arabic and English.<br>B.S. Marketing, UCF '25 · be delusional<br><a href="mailto:yalhamori@gmail.com">yalhamori@gmail.com</a></div>
 <div class="act"><a class="f" href="mailto:yalhamori@gmail.com">Follow (email me)</a><a href="https://www.linkedin.com/in/yousefalhamori">LinkedIn</a></div>
 
@@ -141,6 +141,7 @@ const S={
 sadu:{n:'Sadu House',c:'#7E1F23',cover:'sadu-post1',s:[['sadu-post1','Sadu House بيت السدو. A perfume house I invented. Every Sadu weave pattern becomes a person to gift.'],['sadu-post2','The Pattern Gift هدية بنقشة. Shajarah for the elder, Uwairjan for the friend, Mthalath for the one who builds.'],['sadu-post3','A real deadline: name weaving free until 20 Ramadan.'],['sadu-board','The full brand board: logo, palette, type, photography.']]},
 moss:{n:'MOSS',c:'#2E3B22',cover:'moss-whisk',s:[['moss-whisk','MOSS موس. A cookie and matcha bar in Jeddah that I made up.'],['moss-snap','The snap test. Soft cookies, serious matcha.'],['moss-box','The 9th Is On Us التاسعة علينا. Eight stamps, the ninth is free.'],['moss-pack','Everything together: box, cups, loyalty card, menu, receipt.']]},
 albaik:{n:'ALBAIK',c:'#D52B1E',cover:'albaik-post1',s:[['albaik-post1','ALBAIK البيك. Real brand, unsolicited concept, not affiliated.'],['albaik-post2','Halftime Box بوكس الشوط. Order at kickoff, eat at halftime.'],['albaik-post3','The box opens like a ticket.'],['albaik-board','Night Match direction, on the real logo.']]},
+wahm:{n:'WAHM',c:'#1A1A1A',cover:'wahm-hero',s:[['wahm-hero','WAHM وهم. An eyewear brand I invented. Glasses shown like art.'],['wahm-installation','The store as a gallery: a stone camel with a robot arm holding the sunglasses.'],['wahm-steeleditorial','The steel line. Hairline frames, screwless hinges.'],['wahm-board','The full brand board.']]},
 ai:{n:'AI builds',c:'#7c5cff',cover:'b-sim',s:Y.builds.map(b=>[b.img,b.n+'. '+b.d+' '+b.num])},
 res:{n:'Research',c:'#9be15d',cover:'opti-payday',s:Y.research.filter(r=>r.img).map(r=>[r.img,r.t+'. '+r.d])},
 web:{n:'Websites',c:'#5fb3ff',cover:'wns-home',s:Y.web.flatMap(w=>[[w.img,w.n+'. '+w.d+' '+w.num],...w.more.slice(0,1).map(m=>[m,w.n])])},
@@ -156,6 +157,7 @@ const P=[['sadu-post1','sadu','Stuck on your Ramadan gift list? Start with the p
 ['moss-whisk','moss','Whisked by hand, not stirred from a packet.'],['sadu-post2','sadu','يومين شغل لكل غلاف. عشان كذا ما نسميه تغليف.'],['albaik-post2','albaik','الجوع 0، البيك 1.'],
 ['albaik-post3','albaik','The Halftime Box, from above.'],['moss-box','moss','Eight stamps. The ninth is on us. التاسعة علينا'],['sadu-post3','sadu','Their name, woven by hand into the sleeve. Free before 20 Ramadan.'],
 ['moss-corniche','moss','Corniche, sunset, one cookie. Jeddah does the rest.'],['sadu-board','sadu','The board.'],['albaik-board','albaik','The board.'],
+['wahm-hero','wahm','A sand dune inside a concrete hall. One pair of glasses. وهم'],['wahm-installation','wahm','The store as a gallery.'],['wahm-steeleditorial','wahm','The steel line. Hairline frames, screwless hinges.'],
 ['b-sim','ai','My AI-run TASI paper fund: +5.38% in 29 trading days. 14 wins, 12 losses, Shariah stocks only.'],['font-poster','ai','Pulled a painting off the wall and turned it into my brand font. Edited entirely by prompting.'],['wns-home','web','Built waternetworkssolutions.com from zero: Hostinger, WordPress, Elementor, SEO.'],['opti-payday','res','My analysis of SAMA data: card spending jumps 25% in payday week.'],['b-puzzle','ai','Finish your to-do list, earn a puzzle piece, unlock the thing you want.'],['ucf-peko','ucf','150 survey responses, 103 qualified. Interest 8.56 out of 10.']];
 document.getElementById('grid').innerHTML=P.map((p,i)=>`<button data-p="${i}" aria-label="Open post"><img src="a/${p[0]}.jpg" alt="" loading="lazy">${p[0].includes('board')?'<em>board</em>':''}</button>`).join('');
 const ov=document.getElementById('ov'),sc=document.getElementById('sc'),bars=document.getElementById('bars');let cur,idx,tm,t0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;

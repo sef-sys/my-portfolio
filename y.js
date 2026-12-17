@@ -12,7 +12,8 @@ cases:[
 brands:[
  {n:'Sadu House',url:'https://www.yousefalhamori.com/work/sadu/',ar:'بيت السدو',k:'Concept brand I invented · Oud and fragrance',p:'Scent is invisible on a phone screen, so every Sadu weave pattern becomes a person on your gift list. Name, woven-band logo, board, launch grid and ads.',im:['sadu-post1','sadu-post2','sadu-post3']},
  {n:'MOSS',url:'https://www.yousefalhamori.com/work/moss/',ar:'موس',k:'Concept brand I invented · Cookie and matcha bar',p:'Eight stamps, the ninth iced matcha is free. Wordmark, box, cups, loyalty card, menu, receipt and a month of posts.',im:['moss-whisk','moss-snap','moss-box']},
- {n:'ALBAIK',url:'https://www.yousefalhamori.com/work/albaik/',ar:'البيك',k:'Real brand · Unsolicited concept, not affiliated',p:'The Halftime Box: order at kickoff, eat at halftime. I kept the real logo and moved the brand into a stadium at night.',im:['albaik-post1','albaik-post2','albaik-post3']}],
+ {n:'ALBAIK',url:'https://www.yousefalhamori.com/work/albaik/',ar:'البيك',k:'Real brand · Unsolicited concept, not affiliated',p:'The Halftime Box: order at kickoff, eat at halftime. I kept the real logo and moved the brand into a stadium at night.',im:['albaik-post1','albaik-post2','albaik-post3']},
+ {n:'WAHM',url:'https://www.yousefalhamori.com/work/wahm/',ar:'وهم',k:'Concept brand I invented · Eyewear',p:'Glasses shown like art. WAHM means illusion, so every image is a gallery set: a sand dune inside a concrete hall, a stone camel holding the sunglasses. Statement frames, a thin steel line and a pebble-shaped case.',im:['wahm-hero','wahm-installation','wahm-steeleditorial']}],
 research:[
  {k:'Opti Research',t:'A research site for Saudi small businesses',d:'18+ published pieces, each fact linked to its source, in English and Arabic. Includes a 25-question "Six Levers" scorecard owners can run on themselves.',img:'opti-site',url:'https://opti-research.vercel.app'},
  {k:'My own data analysis',t:'Card spending jumps 25% in payday week',d:'Four and a half years of SAMA weekly card data. Spending follows the government salary day on the 27th.',img:'opti-payday'},
@@ -101,7 +102,7 @@ window.SFX=(()=>{
 
 /* version switcher */
 (function(){
- const V=[['index.html','Throw my work around','🫳'],['plain.html','Plain and simple','📄'],['profile.html','The profile','📱'],['chat.html','Chat with me','💬'],['delusional.html','Be delusional','✨'],['os.html','YousefOS','🖥️']];
+ const V=[['index.html','Be delusional','✨'],['throw.html','Throw my work around','🫳'],['plain.html','Plain and simple','📄'],['profile.html','The profile','📱'],['chat.html','Chat with me','💬'],['os.html','YousefOS','🖥️']];
  const here=location.pathname.split('/').pop()||'index.html';
  if(!V.some(v=>v[0]===here))return;
  function init(){
