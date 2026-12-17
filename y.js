@@ -62,6 +62,7 @@ window.SFX=(()=>{
   pop:()=>{tone(420,.09,'sine',.14,900)},
   close:()=>tone(500,.1,'sine',.12,180),
   whoosh:thr(120,()=>noise(.28,.09,400,2600,.8)),
+  swish:thr(400,()=>noise(.45,.035,300,1200,.5)),
   paper:thr(120,()=>noise(.18,.07,2000,6000,.6)),
   coin:()=>{tone(988,.08,'square',.06);tone(1319,.22,'square',.06,null,.08)},
   blip:()=>tone(660,.05,'square',.05),

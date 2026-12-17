@@ -59,22 +59,31 @@ function showFact(){const f=order[fi++%order.length];running=false;S('chime');
 function showEnd(won){running=false;S(won?'coin':'thud');
  card.innerHTML=won?`<small>FINAL · YOU ${score.me}, YOUSEF ${score.ai}</small><h3>You beat me.</h3><p>Fair. Come say hi anyway, I want a rematch.</p><div class="row2"><button class="go" data-a="go">Rematch</button><a href="mailto:yalhamori@gmail.com" data-a="see">Say hi</a></div>`
  :`<small>FINAL · YOUSEF ${score.ai}, YOU ${score.me}</small><h3>Yousef wins.</h3><p>Delusional enough to start, serious enough to finish. Now you know a bit more about him. Say hi?</p><div class="row2"><button class="go" data-a="go">Rematch</button><a href="mailto:yalhamori@gmail.com" data-a="see">Say hi</a></div>`;card.classList.add('on');card.querySelector('.go').focus()}
-function hit(p){const dx=pk.x-p.x,dy=pk.y-p.y,d=Math.hypot(dx,dy),m=PR+PK;if(d<m&&d>0){const nx=dx/d,ny=dy/d;pk.x=p.x+nx*m;pk.y=p.y+ny*m;
+function hit(p,ex=0){const dx=pk.x-p.x,dy=pk.y-p.y,d=Math.hypot(dx,dy),m=PR+PK+ex;if(d<m&&d>0){const nx=dx/d,ny=dy/d;pk.x=p.x+nx*m;pk.y=p.y+ny*m;
  const rv=(pk.vx-p.vx)*nx+(pk.vy-p.vy)*ny;if(rv<0){pk.vx-=1.9*rv*nx;pk.vy-=1.9*rv*ny}pk.vx+=p.vx*.35;pk.vy+=p.vy*.35;
- const sp=Math.hypot(pk.vx,pk.vy),mx=14;if(sp>mx){pk.vx*=mx/sp;pk.vy*=mx/sp}S('tap')}}
+ const sp=Math.hypot(pk.vx,pk.vy),mx=p===ai?17:14;if(sp>mx){pk.vx*=mx/sp;pk.vy*=mx/sp}S('tap')}}
 function step(){
  // me
  let tx=Math.max(PR,Math.min(W-PR,me.tx)),ty=Math.max(H/2+PR,Math.min(H-PR,me.ty));
  let dx=tx-me.x,dy=ty-me.y,dd=Math.hypot(dx,dy),ms=16;if(dd>ms){dx*=ms/dd;dy*=ms/dd}me.vx=dx;me.vy=dy;me.x+=dx;me.y+=dy;
  // ai: chase the puck in its half, otherwise go home
- let gx=W/2,gy=70;if(pk.y<H/2+40){gx=pk.x;gy=Math.max(PR,Math.min(H/2-PR,pk.y-18))}
- let ax=gx-ai.x,ay=gy-ai.y,ad=Math.hypot(ax,ay),as=4.4+score.me*.5;if(ad>as){ax*=as/ad;ay*=as/ad}ai.vx=ax;ai.vy=ay;ai.x+=ax;ai.y+=ay;
+ let gx,gy;
+ if(pk.y<H/2+30&&!(pk.vy>3&&pk.y>ai.y)){ // attack: get behind the puck on the line to the player's goal and drive through it
+  const tx2=W/2-pk.x,ty2=H-pk.y,tl=Math.hypot(tx2,ty2)||1,ux=tx2/tl,uy=ty2/tl;
+  const rx=ai.x-pk.x,ry=ai.y-pk.y,along=rx*ux+ry*uy,side=Math.abs(rx*uy-ry*ux);
+  if(along<-(PR*.6)&&side<PR*.7){gx=pk.x+ux*40;gy=pk.y+uy*40} // lined up: drive through the puck
+  else{gx=pk.x-ux*(PR+PK+4);gy=pk.y-uy*(PR+PK+4)}
+ }else{ // defend: sit in front of the goal, on the puck's predicted line
+  let px=pk.x;if(pk.vy<-.2){const t=(pk.y-60)/-pk.vy;px=pk.x+pk.vx*t;while(px<0||px>W){px=px<0?-px:2*W-px}}
+  gx=Math.max(W/2-GOAL/2-6,Math.min(W/2+GOAL/2+6,px));gy=56}
+ gy=Math.max(PR,Math.min(H/2-PR,gy));
+ let ax=gx-ai.x,ay=gy-ai.y,ad=Math.hypot(ax,ay),as=Math.min(11,7.2+score.me*.7);if(ad>as){ax*=as/ad;ay*=as/ad}ai.vx=ax;ai.vy=ay;ai.x+=ax;ai.y+=ay;
  // puck
  pk.x+=pk.vx;pk.y+=pk.vy;pk.vx*=.992;pk.vy*=.992;
  if(pk.x<PK){pk.x=PK;pk.vx=-pk.vx}if(pk.x>W-PK){pk.x=W-PK;pk.vx=-pk.vx}
  const inGoal=Math.abs(pk.x-W/2)<GOAL/2;
  if(pk.y<PK&&!inGoal){pk.y=PK;pk.vy=-pk.vy}if(pk.y>H-PK&&!inGoal){pk.y=H-PK;pk.vy=-pk.vy}
- hit(me);hit(ai);
+ hit(me);hit(ai,5);
  if(Math.hypot(pk.vx,pk.vy)<.25&&Math.abs(pk.y-H/2)<4)pk.vy+=.3;
  if(pk.y<-PK){score.me++;upd();S('coin');if(score.me>=WIN)return showEnd(true);reset(-1)}
  if(pk.y>H+PK){score.ai++;upd();reset(1);if(score.ai>=WIN)return showEnd(false);showFact()}}
