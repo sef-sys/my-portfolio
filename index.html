@@ -64,6 +64,40 @@ nav.top a{text-decoration:none}
 <div class="mq" aria-hidden="true"><div>NAMES <b>✶</b> LOGOS <b>✶</b> CAMPAIGNS <b>✶</b> <span class="ar">عربي</span> <b>✶</b> ENGLISH <b>✶</b> RESEARCH <b>✶</b> AI SYSTEMS <b>✶</b> WEBSITES <b>✶</b> DATA <b>✶</b> NAMES <b>✶</b> LOGOS <b>✶</b> CAMPAIGNS <b>✶</b> <span class="ar">عربي</span> <b>✶</b> ENGLISH <b>✶</b> RESEARCH <b>✶</b> AI SYSTEMS <b>✶</b> WEBSITES <b>✶</b> DATA <b>✶</b> </div></div>
 
 <style>
+.ft{background:var(--ink);color:var(--bone)}
+.ft h2{margin:0;font-size:clamp(60px,11vw,170px);line-height:.85;font-weight:900;font-variation-settings:"wdth" 68}
+.ft h2 b{color:var(--tom)}
+.ft .lede{margin:12px 0 34px;font-size:clamp(17px,1.5vw,21px);max-width:52ch}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.fc{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#17171f;border-radius:14px;overflow:hidden;transition:transform .25s;cursor:pointer;border:0;padding:0;font:inherit;text-align:left}
+.fc:hover{transform:translateY(-6px) rotate(-.6deg)}
+.fc img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center top;display:block}
+section,main,footer,.row{scroll-margin-top:64px}
+.fc .t{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.fc .k{align-self:flex-start;border:2px solid var(--c);color:var(--c);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:800;letter-spacing:.04em}
+.fc .n{font-size:clamp(22px,2.2vw,30px);font-weight:900;line-height:1;font-variation-settings:"wdth" 78}
+.fc .s{font-size:clamp(26px,2.8vw,38px);font-weight:900;line-height:1;color:var(--c);font-variation-settings:"wdth" 72}
+.fc p{margin:0;font-size:16px;opacity:.85}
+.fc .go{margin-top:auto;padding-top:8px;font-weight:800;font-size:15px}
+.jump{margin-top:clamp(40px,6vw,80px);border-top:2px solid var(--bone);padding-top:22px}
+.jump h3{margin:0 0 14px;font-size:clamp(28px,4vw,52px);font-weight:900;line-height:.9;font-variation-settings:"wdth" 70}
+.jump nav{display:flex;flex-wrap:wrap;gap:10px}
+.jump a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 20px;border-radius:99px;border:2px solid var(--bone);text-decoration:none;font-weight:900;font-size:clamp(17px,1.6vw,22px);font-variation-settings:"wdth" 80;transition:background .2s,color .2s}
+.jump a:hover{background:var(--bone);color:var(--ink)}
+.jump a i{font-style:normal;width:12px;height:12px;border-radius:50%;background:var(--c)}
+@media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.fg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.fc{flex:none;width:80vw;scroll-snap-align:start}}
+</style>
+<section class="ft band" id="featured"><div class="in">
+<h2>THE BEST <b>OF IT</b></h2>
+<p class="lede">One pick from each thing I do. Tap a card for the full story.</p>
+<div class="fg" id="fg"></div>
+<div class="jump"><h3>JUMP TO</h3><nav aria-label="Jump to a section">
+<a href="#work" style="--c:#7E1F23"><i></i>Brands</a><a href="#ai" style="--c:#9be15d"><i></i>AI builds</a><a href="#research" style="--c:#ff4b2b"><i></i>Research</a><a href="#web" style="--c:#5fb3ff"><i></i>Websites</a><a href="#biz" style="--c:#ffb703"><i></i>Business</a><a href="#ucf" style="--c:#ffd84d"><i></i>UCF projects</a><a href="#cv" style="--c:#f4f0e6"><i></i>Experience</a><a href="#hi" style="--c:#ff4b2b"><i></i>Say hi</a>
+</nav></div>
+</div></section>
+
+<style>
 .brand{color:var(--fg)}
 .bh{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:30px;align-items:end;margin-bottom:28px}
 .bh h2{margin:0;font-size:clamp(64px,12vw,190px);line-height:.85;font-weight:900;font-variation-settings:"wdth" 68}
@@ -169,6 +203,15 @@ const media=x=>x.vid?`<video src="a/${x.vid}.mp4" poster="a/${x.img}.jpg" contro
 const rows=(id,arr,f)=>document.getElementById(id).innerHTML=arr.map(x=>{const r=f(x);return `<div class="row" data-img="${x.img||''}" tabindex="0" role="button" aria-expanded="false"><div class="h">${x.img?`<img class="tb" src="a/${x.img}.jpg" alt="" loading="lazy">`:'<span></span>'}<span class="nm">${r.n}</span><span class="tg">${r.tag}</span></div><div class="bd"><div><p>${x.d}</p>${r.num?`<div class="num">${r.num}</div>`:''}${x.url?`<p><a href="${x.url}">${x.url.replace('https://','')}</a></p>`:''}</div><div>${media(x)}${x.more?`<div class="more">${x.more.map(m=>`<img src="a/${m}.jpg" alt="" loading="lazy">`).join('')}</div>`:''}</div></div></div>`}).join('');
 const strip=(id,arr)=>{const el=document.getElementById(id),d=document.createElement('div');d.className='strip';d.innerHTML=arr.flatMap(x=>[x.img,...(x.more||[])]).filter(Boolean).map(m=>`<img src="a/${m}.jpg" alt="" loading="lazy" data-go="${m}">`).join('');el.before(d);d.onclick=e=>{const g=e.target.dataset.go;if(!g)return;const r=[...el.querySelectorAll('.row')].find(r=>r.innerHTML.includes('a/'+g+'.jpg'));if(r){if(!r.classList.contains('open'))r.click();r.scrollIntoView({behavior:'smooth',block:'start'})}}};
 rows('l-ai',Y.builds,x=>({n:x.n,tag:x.tag,num:x.num}));rows('l-res',Y.research,x=>({n:x.t,tag:x.k}));rows('l-web',Y.web,x=>({n:x.n,tag:x.tag,num:x.num}));rows('l-biz',Y.biz,x=>({n:x.n,tag:x.tag,num:x.num}));rows('l-ucf',Y.ucf,x=>({n:x.n,tag:x.t}));strip('l-ai',Y.builds);strip('l-res',Y.research);strip('l-web',Y.web);strip('l-biz',Y.biz);strip('l-ucf',Y.ucf);
+const F=[
+ {k:'Research',c:'#ff4b2b',img:'opti-payday',n:'Payday week, in the data',s:'+25%',p:'My own analysis of 4.5 years of SAMA card data: spending jumps in the week of the government salary day.',to:'#research'},
+ {k:'AI build',c:'#9be15d',img:'b-sim',n:'An AI that trades on paper',s:'+5.38%',p:'A 5,000 SAR paper fund Claude runs alone on the Saudi market, in 29 trading days. 14 wins, 12 losses.',to:'#ai'},
+ {k:'Brand',c:'#ffc72c',img:'albaik-post2',n:'ALBAIK Halftime Box',s:'ALBAIK 1, Hunger 0',p:'A real brand moved into a stadium at night: order at kickoff, eat at halftime. Unsolicited concept.',href:'work/albaik/'},
+ {k:'Website',c:'#5fb3ff',img:'wns-home',n:'A water store, found on Google',s:'+123%',p:'Built the bilingual store from zero and ran its Google profile: 2,105 profile views, 115 calls.',to:'#web'},
+ {k:'Business',c:'#ffb703',img:'dfy-plan',n:'Pricing a detailing startup',s:'$80 / month',p:'Set the prices from competitor research and a monthly plan that turns one visit into repeat revenue.',to:'#biz'},
+ {k:'UCF',c:'#ffd84d',img:'ucf-cantopia',n:'Cantopia simulation',s:'1st of 4',p:'Ran a simulated fragrance company against three rivals: $36.9M revenue, $952K net income.',to:'#ucf'}];
+document.getElementById('fg').innerHTML=F.map(f=>`<a class="fc" style="--c:${f.c}" href="${f.href||f.to}" ${f.to?`data-to="${f.to}" data-img="${f.img}"`:''}><img src="a/${f.img}.jpg" alt="${f.n}" loading="lazy"><div class="t"><span class="k">${f.k}</span><span class="n">${f.n}</span><span class="s">${f.s}</span><p>${f.p}</p><span class="go">${f.href?'Full case study →':'See it ↓'}</span></div></a>`).join('');
+document.getElementById('fg').addEventListener('click',e=>{const a=e.target.closest('a[data-to]');if(!a)return;e.preventDefault();const sec=document.querySelector(a.dataset.to);const r=[...sec.querySelectorAll('.row')].find(r=>r.dataset.img===a.dataset.img);if(r&&!r.classList.contains('open'))r.click();(r||sec).scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',a.dataset.to)});
 const pv=document.getElementById('pv');
 document.addEventListener('pointerover',e=>{const r=e.target.closest('.row');if(r&&!r.classList.contains('open')&&r.dataset.img){if(pv.dataset.cur!==r.dataset.img){pv.src='a/'+r.dataset.img+'.jpg';pv.dataset.cur=r.dataset.img;SFX.tap()}pv.style.opacity=1}else pv.style.opacity=0});
 addEventListener('pointermove',e=>{pv.style.transform=`translate(${e.clientX+24}px,${e.clientY-120}px) rotate(-4deg)`});
