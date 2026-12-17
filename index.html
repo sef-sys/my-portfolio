@@ -43,7 +43,7 @@ body{position:relative}
 #web{--bg:#d81b6a!important;--fg:#fff!important;--acc:#FFF1B8!important}
 #biz{--bg:#9d174d!important;--fg:#fff!important;--acc:#FFF1B8!important}
 #ucf{--bg:#1f3bff!important;--fg:#fff!important;--acc:#FFF1B8!important}
-#featured,#work,#ai,#web,#biz,#ucf,#hi{--gc:#FFF1B8!important}#research,#cv{--gc:#9d174d!important}
+#featured,#work,#ai,#web,#biz,#ucf,#hi{--gc:#FFF1B8!important}#wahm{--gc:#9d174d!important}#research,#cv{--gc:#9d174d!important}
 .fc .s{color:#1f3bff!important}
 .cv{background:#fff1b8!important;color:#1f3bff!important}.cv .note{color:#1f3bff!important}.rows{border-top-color:#1f3bff!important}.r{border-bottom-color:rgba(31,59,255,.4)!important}.r:hover{background:#1f3bff!important;color:#fff!important}
 .nums div{border-top-color:#9d174d!important}.nums b{color:#9d174d}
@@ -241,18 +241,18 @@ section,main,footer,.row{scroll-margin-top:64px}
 <script>
 {
 const B=[
-{id:'sadu',n:'SADU HOUSE',ar:'بيت السدو',bg:'#7E1F23',fg:'#F3ECE1',tag:'Brand I invented · Oud and fragrance',camp:'The Pattern Gift',camp_ar:'هدية بنقشة',
- p:'Scent is invisible on a screen. So every Sadu weave pattern becomes a person on your gift list: Shajarah for the elder, Uwairjan for the friend, Mthalath for the one who builds.',
- chips:['Name','Logo','Brand board','Launch grid','AR + EN ads'],imgs:['sadu-post1','sadu-post2','sadu-post3','sadu-story','sadu-board','sadu-grid']},
+{id:'wahm',n:'WAHM',ar:'وهم',bg:'#D9CDB8',fg:'#ffffff',tag:'Brand I invented · Eyewear',camp:'Glasses shown like art',camp_ar:'',
+ p:'WAHM means illusion. Every image is a gallery set: a sand dune frozen inside a concrete hall, a stone camel with a robot arm holding up the sunglasses, still faces, no smiles. Statement frames up front, a thin steel line for every day.',
+ chips:['Name','Art direction','Frame range','Steel line','Pebble case','Brand board'],imgs:['wahm-hero','wahm-installation','wahm-editorial','wahm-lineup','wahm-steel','wahm-steeleditorial','wahm-pack','wahm-board']},
 {id:'moss',n:'MOSS',ar:'موس',bg:'#2E3B22',fg:'#E9F0D8',tag:'Brand I invented · Cookie and matcha bar',camp:'The 9th Is On Us',camp_ar:'التاسعة علينا',
  p:'Eight stamps, the ninth iced matcha is free. I built the wordmark, the box, the cups, the loyalty card, the menu, the receipt and a month of posts.',
  chips:['Wordmark','Packaging','Loyalty card','Menu','Month of posts'],imgs:['moss-whisk','moss-snap','moss-box','moss-corniche','moss-pack','moss-board','moss-mood']},
 {id:'albaik',n:'ALBAIK',ar:'البيك',bg:'#D52B1E',fg:'#FFF4E0',tag:'Real brand · Unsolicited concept, not affiliated',camp:'Halftime Box',camp_ar:'بوكس الشوط',
  p:'Order at kickoff, eat at halftime. I kept the real logo and moved the brand into a stadium at night: red seats, floodlights, a scoreboard that reads hunger 0.',
  chips:['Night Match direction','Box design','Scoreboard post','Launch grid'],imgs:['albaik-post1','albaik-post2','albaik-post3','albaik-board','albaik-grid']},
-{id:'wahm',n:'WAHM',ar:'وهم',bg:'#D9CDB8',fg:'#ffffff',tag:'Brand I invented · Eyewear',camp:'Glasses shown like art',camp_ar:'',
- p:'WAHM means illusion. Every image is a gallery set: a sand dune frozen inside a concrete hall, a stone camel with a robot arm holding up the sunglasses, still faces, no smiles. Statement frames up front, a thin steel line for every day.',
- chips:['Name','Art direction','Frame range','Steel line','Pebble case','Brand board'],imgs:['wahm-hero','wahm-installation','wahm-editorial','wahm-lineup','wahm-steel','wahm-steeleditorial','wahm-pack','wahm-board']}];
+{id:'sadu',n:'SADU HOUSE',ar:'بيت السدو',bg:'#7E1F23',fg:'#F3ECE1',tag:'Brand I invented · Oud and fragrance',camp:'The Pattern Gift',camp_ar:'هدية بنقشة',
+ p:'Scent is invisible on a screen. So every Sadu weave pattern becomes a person on your gift list: Shajarah for the elder, Uwairjan for the friend, Mthalath for the one who builds.',
+ chips:['Name','Logo','Brand board','Launch grid','AR + EN ads'],imgs:['sadu-post1','sadu-post2','sadu-post3','sadu-story','sadu-board','sadu-grid']}];
 document.getElementById('work').innerHTML=B.map(b=>`<section class="brand band" id="${b.id}" style="background:${b.bg};--fg:${b.fg};--bg:${b.bg}"><div class="in">
 <div class="bh"><h2>${b.n}<span class="ar">${b.ar}</span></h2><div><span class="chip">${b.tag}</span><p class="camp">${b.camp} <span class="ar">${b.camp_ar}</span></p><p>${b.p}</p><div>${b.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div></div>
 <div class="rail" tabindex="0" aria-label="${b.n} work">${b.imgs.map(i=>`<img src="a/${i}.jpg" alt="${b.n} work" loading="lazy">`).join('')}</div>

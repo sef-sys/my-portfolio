@@ -108,10 +108,10 @@ th{background:#e4d8bf;font-weight:700}
 {
 const A='a/';
 const brands={
-sadu:{t:'Sadu House.brand',name:'Sadu House',ar:'بيت السدو',kind:'Oud and fragrance house. A brand I invented and built end to end.',camp:'The Pattern Gift',camp_ar:'هدية بنقشة',
- line:'Every Sadu weave pattern means something, so each one becomes a person on your gift list. Buyers stop guessing scents and start choosing people.',
- sw:['#7E1F23','#C9A15B','#1E1513','#F3ECE1'],imgs:['sadu-post1','sadu-post2','sadu-post3'],extra:['sadu-board','sadu-grid'],
- did:['Name, logo and woven-band mark','Brand board and palette','Launch grid and Arabic and English ads','Campaign, quiz mechanic, reel shot list']},
+wahm:{t:'WAHM.brand',name:'WAHM',ar:'وهم',kind:'Eyewear. A brand I invented: glasses shown like art.',camp:'Illusion',camp_ar:'وهم',
+ line:'Every image is a gallery set: a sand dune inside a concrete hall, a stone camel holding the sunglasses, still faces, no smiles.',
+ sw:['#1A1A1A','#8E8E8C','#D9CDB8','#C7CACD'],imgs:['wahm-hero','wahm-installation','wahm-editorial'],extra:['wahm-board','wahm-steeleditorial','wahm-pack'],
+ did:['Name and art direction','Statement frames and a thin steel line','Pebble-shaped case','Brand board']},
 moss:{t:'MOSS.brand',name:'MOSS',ar:'موس',kind:'Cookie and matcha bar in Jeddah. A brand I invented and built end to end.',camp:'The 9th Is On Us',camp_ar:'التاسعة علينا',
  line:'A stamp card where the ninth iced matcha is free. Small enough to remember, loud enough to post about.',
  sw:['#2E3B22','#7FA04B','#EEE9DA','#B98545'],imgs:['moss-whisk','moss-snap','moss-corniche'],extra:['moss-board','moss-pack','moss-grid'],
@@ -120,10 +120,10 @@ albaik:{t:'ALBAIK.concept',name:'ALBAIK',ar:'البيك',kind:'Real Saudi brand.
  line:'Order at kickoff. Eat at halftime. A matchday box built for watching football with the people you watch it with.',
  sw:['#D52B1E','#FFC72C','#141414','#FBF3E6'],imgs:['albaik-post1','albaik-post2','albaik-post3'],extra:['albaik-board','albaik-grid'],
  did:['Night Match art direction on the real logo','Halftime Box packaging','Scoreboard and stadium posts','Board and launch grid']},
-wahm:{t:'WAHM.brand',name:'WAHM',ar:'وهم',kind:'Eyewear. A brand I invented: glasses shown like art.',camp:'Illusion',camp_ar:'وهم',
- line:'Every image is a gallery set: a sand dune inside a concrete hall, a stone camel holding the sunglasses, still faces, no smiles.',
- sw:['#1A1A1A','#8E8E8C','#D9CDB8','#C7CACD'],imgs:['wahm-hero','wahm-installation','wahm-editorial'],extra:['wahm-board','wahm-steeleditorial','wahm-pack'],
- did:['Name and art direction','Statement frames and a thin steel line','Pebble-shaped case','Brand board']}};
+sadu:{t:'Sadu House.brand',name:'Sadu House',ar:'بيت السدو',kind:'Oud and fragrance house. A brand I invented and built end to end.',camp:'The Pattern Gift',camp_ar:'هدية بنقشة',
+ line:'Every Sadu weave pattern means something, so each one becomes a person on your gift list. Buyers stop guessing scents and start choosing people.',
+ sw:['#7E1F23','#C9A15B','#1E1513','#F3ECE1'],imgs:['sadu-post1','sadu-post2','sadu-post3'],extra:['sadu-board','sadu-grid'],
+ did:['Name, logo and woven-band mark','Brand board and palette','Launch grid and Arabic and English ads','Campaign, quiz mechanic, reel shot list']}};
 
 const apps={
 about:{t:'about_me.txt',w:430,render:()=>`<h3>Yousef AlHamori <span class="ar">يوسف الحموري</span></h3>
@@ -160,7 +160,7 @@ ${b.extra.map(i=>`<img src="${A}${i}.jpg" alt="${b.name} brand board" loading="l
 const icon=(c,s='file')=>s==='folder'?`<svg viewBox="0 0 52 52"><path d="M3 12h18l5 5h23v29H3z" fill="${c}" stroke="#1d1a17" stroke-width="2.5"/></svg>`
  :s==='trash'?`<svg viewBox="0 0 52 52"><path d="M10 14h32l-3 34H13z" fill="#d9d2c3" stroke="#1d1a17" stroke-width="2.5"/><path d="M6 10h40M20 6h12M19 20v22M26 20v22M33 20v22" stroke="#1d1a17" stroke-width="2.5"/></svg>`
  :`<svg viewBox="0 0 52 52"><path d="M9 3h24l10 10v36H9z" fill="#fff" stroke="#1d1a17" stroke-width="2.5"/><path d="M33 3v10h10" fill="none" stroke="#1d1a17" stroke-width="2.5"/><rect x="14" y="22" width="24" height="20" fill="${c}" stroke="#1d1a17" stroke-width="2"/></svg>`;
-const list=[['about','#f3ead7'],['work','#ffc977','folder'],['builds','#7c5cff','folder'],['research','#9be15d','folder'],['web','#5fb3ff','folder'],['biz','#ffb703','folder'],['ucf','#ffd84d','folder'],['sadu','#7E1F23'],['moss','#7FA04B'],['albaik','#D52B1E'],['wahm','#1A1A1A'],['exp','#2f8f5b'],['contact','#ff5a36'],['trash','','trash']];
+const list=[['about','#f3ead7'],['work','#ffc977','folder'],['builds','#7c5cff','folder'],['research','#9be15d','folder'],['web','#5fb3ff','folder'],['biz','#ffb703','folder'],['ucf','#ffd84d','folder'],['wahm','#1A1A1A'],['moss','#7FA04B'],['albaik','#D52B1E'],['sadu','#7E1F23'],['exp','#2f8f5b'],['contact','#ff5a36'],['trash','','trash']];
 document.getElementById('icons').innerHTML=list.map(([k,c,s])=>`<button class="ic" data-open="${k}">${icon(c,s)}<span>${apps[k].t}</span></button>`).join('');
 
 let z=20,n=0;const desk=document.getElementById('desk');const open={};
@@ -189,7 +189,7 @@ const tEl=document.getElementById('toast');let tt;function toast(m){tEl.textCont
 function tick(){document.getElementById('clock').textContent='Jeddah '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,20000);
 {const sb=SFX.button();sb.style.cssText='font:inherit;font-size:14px;background:var(--chrome);border:2px solid var(--line);padding:2px 10px;cursor:pointer';document.querySelector('.menu').insertBefore(sb,document.querySelector('.menu .hire'))}
 const boot=document.getElementById('boot');const fast=matchMedia('(prefers-reduced-motion:reduce)').matches;
-setTimeout(()=>{boot.classList.add('gone');openApp('about');if(innerWidth>900)openApp('sadu')},fast?0:1800);
+setTimeout(()=>{boot.classList.add('gone');openApp('about');if(innerWidth>900)openApp('wahm')},fast?0:1800);
 }
 </script>
 </body></html>
