@@ -20,12 +20,12 @@ const css=`.gbtn{position:fixed;top:9px;right:max(5vw,16px);z-index:42;backgroun
 .gbtn:hover{transform:translate(-1px,-1px) rotate(-2deg);box-shadow:5px 5px 0 #0d0d12}
 nav.top>span{margin-right:170px}
 @media(max-width:700px){.gbtn{top:auto;bottom:66px;right:12px;font-size:14px;padding:6px 12px}nav.top>span{margin-right:0}}
-.gm{position:fixed;inset:0;z-index:200;background:rgba(13,13,18,.82);display:grid;place-items:center;padding:10px}
+.gm{position:fixed;inset:0;z-index:100000;background:rgba(13,13,18,.82);display:grid;place-items:center;padding:10px}
 @media(min-width:1000px){.gm{zoom:1.25}}
 .gm .tbl{position:relative;height:min(86vh,720px);aspect-ratio:3/5;max-width:96vw}
 .gm canvas{width:100%;height:100%;display:block;border-radius:22px;touch-action:none;cursor:none;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .gm .sc{position:absolute;left:50%;top:-34px;transform:translateX(-50%);white-space:nowrap;font:900 18px/1.2 Archivo,system-ui,sans-serif;color:#FFF1B8;text-align:center;pointer-events:none;opacity:.9}
-.gm .x{position:absolute;top:-6px;right:-6px;width:44px;height:44px;border-radius:50%;border:3px solid #0d0d12;background:#FFF1B8;font:900 18px system-ui;cursor:pointer;z-index:3}
+.gm .x{cursor:pointer!important;position:absolute;top:-6px;right:-6px;width:44px;height:44px;border-radius:50%;border:3px solid #0d0d12;background:#FFF1B8;font:900 18px system-ui;cursor:pointer;z-index:3}
 .gm .card{position:absolute;inset:14px;border-radius:18px;background:#FFF1B8;color:#0d0d12;display:none;flex-direction:column;padding:18px;gap:10px;font-family:Archivo,system-ui,sans-serif;z-index:2;overflow:auto}
 .gm .card.on{display:flex}
 .gm .card small{font-weight:900;letter-spacing:.06em;color:#d81b6a}
@@ -48,9 +48,9 @@ function key(e){if(e.key==='Escape')close()}
 function build(){ov=document.createElement('div');ov.className='gm';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Air hockey game');
  ov.innerHTML=`<div class="tbl"><canvas width="${W*2}" height="${H*2}" aria-label="Air hockey table. Move your paddle with the mouse or your finger."></canvas><div class="sc"></div><div class="card" aria-live="polite"></div><button class="x" aria-label="Close the game">✕</button></div>`;
  cv=ov.querySelector('canvas');cx=cv.getContext('2d');cx.scale(2,2);card=ov.querySelector('.card');scoreEl=ov.querySelector('.sc');
- ov.querySelector('.x').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close()});
+ ov.querySelector('.x').onclick=close;
  const mv=e=>{const r=cv.getBoundingClientRect();me.tx=(e.clientX-r.left)/r.width*W;me.ty=(e.clientY-r.top)/r.height*H};
- cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);mv(e)});
+ ov.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);mv(e)});
  card.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='go'){card.classList.remove('on');if(score.ai>=WIN||score.me>=WIN)newGame();running=true;loop()}
   if(a==='see'){close()}})}
