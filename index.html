@@ -22,7 +22,48 @@ a{color:inherit}
 .in{max-width:1240px;margin:0 auto}
 :focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+
+.guide{display:flex;align-items:center;gap:0;margin:0 0 30px;max-width:640px;position:relative;z-index:31;transition:opacity .5s,transform .5s}
+.guide .st{flex:none;width:46px;height:46px;border-radius:50%;background:#FFF1B8;color:#0d0d12;border:3px solid #0d0d12;display:grid;place-items:center;font-weight:900;font-size:13px;letter-spacing:0;margin-right:-6px;position:relative;z-index:2}
+.guide p{margin:0;background:transparent;color:var(--gc,#FFF1B8);border:2px solid var(--gc,#FFF1B8);border-radius:14px;padding:10px 16px 10px 20px;font-size:clamp(19px,1.7vw,23px);font-weight:800;line-height:1.3}
+#featured,#research,#web,#biz,#cv,#hi{--gc:#3b0ca8}#work,#ai,#ucf{--gc:#FFF1B8}
+.guide p::after{content:" ↓";font-weight:900}
+html.js .guide.wait{opacity:.35;transform:translateX(-14px)}
+#thread{position:absolute;top:0;left:0;width:100%;pointer-events:none;z-index:30;overflow:visible}
+body{position:relative}
+.tour{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:45;background:#FFF1B8;color:#0d0d12;border:3px solid #0d0d12;border-radius:16px;padding:8px 14px 10px;box-shadow:5px 5px 0 #0d0d12;width:min(560px,calc(100vw - 260px));font-weight:800;font-size:15px;line-height:1.25;transition:opacity .3s}
+.tour .dots{display:flex;align-items:center;margin-bottom:6px}.tour .dots i{flex:1;height:3px;background:rgba(13,13,18,.25)}.tour .dots i.on{background:#0d0d12}.tour .dots b{width:12px;height:12px;border-radius:50%;border:2px solid #0d0d12;background:#fff;flex:none}.tour .dots b.on{background:#0d0d12}
+@media(max-width:700px){.tour{top:64px;bottom:auto;width:calc(100vw - 24px)}}
+#prog{position:fixed;top:0;left:0;height:4px;width:0;background:var(--tom);z-index:60;transition:width .1s}
+</style><style id="pal">
+:root{--tom:#d81b6a}
+#featured{background:#d81b6a!important}
+#ai{--bg:#1f3bff!important;--fg:#fff!important;--acc:#FFF1B8!important}
+#research{--bg:#fff1b8!important;--fg:#1f3bff!important;--acc:#9d174d!important}
+#web{--bg:#d81b6a!important;--fg:#fff!important;--acc:#FFF1B8!important}
+#biz{--bg:#9d174d!important;--fg:#fff!important;--acc:#FFF1B8!important}
+#ucf{--bg:#1f3bff!important;--fg:#fff!important;--acc:#FFF1B8!important}
+#featured,#work,#ai,#web,#biz,#ucf,#hi{--gc:#FFF1B8!important}#research,#cv{--gc:#9d174d!important}
+.fc .s{color:#1f3bff!important}
+.cv{background:#fff1b8!important;color:#1f3bff!important}.cv .note{color:#1f3bff!important}.rows{border-top-color:#1f3bff!important}.r{border-bottom-color:rgba(31,59,255,.4)!important}.r:hover{background:#1f3bff!important;color:#fff!important}
+.nums div{border-top-color:#9d174d!important}.nums b{color:#9d174d}
+.hi{background:#1f3bff!important;color:#fff!important}.recap{border-top-color:#fff!important}
+.cta a{background:#fff!important;color:#1f3bff!important;border-color:#fff!important}.cta a+a{background:none!important;color:#fff!important}
+.hi a.m:hover{color:#FFF1B8!important}.seal circle{fill:var(--bone)}
+.seal circle{fill:#FFF1B8!important}
+.word.r2{position:relative}
+.spark{position:absolute;color:#FFF1B8;font-weight:900;z-index:3;pointer-events:none;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(.7) rotate(20deg);opacity:.7}}
+.ul{display:block;height:clamp(8px,1.2vw,16px);background:#FFF1B8;border-radius:99px;width:min(46vw,560px);margin:10px auto 0;transform:rotate(-1.5deg);position:relative;z-index:2}
+html[data-lc=a] #research .guide .st,html[data-lc=a] .cv .guide .st{background:#1f3bff;color:#fff}
+html[data-lc=b] .guide .st{background:#fff}
+html[data-lc=c] .guide .st{background:#0d0d12;color:#FFF1B8;border-color:#fff}
+
+@media (min-width:1000px){html{zoom:.8}}
+@media (max-width:700px){.band:not(.hero){padding-left:42px}#thread #mk circle:first-child{r:9px}}
+</style>
+</head><body>
+<div id="prog" aria-hidden="true"></div>
 
 <style>
 #cur{position:fixed;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--tom);pointer-events:none;z-index:100;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .2s,height .2s}
@@ -44,13 +85,14 @@ nav.top a{text-decoration:none}
 .seal{width:150px;height:150px;animation:spin 18s linear infinite;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .float{position:absolute;width:clamp(90px,13vw,190px);border-radius:6px;box-shadow:0 20px 40px rgba(0,0,0,.35);z-index:1;transition:transform .4s ease-out}
-.float.f1{left:4%;top:16%;rotate:-9deg}.float.f2{right:6%;top:12%;rotate:8deg}.float.f3{left:12%;bottom:6%;rotate:6deg}.float.f4{right:14%;bottom:9%;rotate:-5deg}
+.float.f1{left:4%;top:16%;rotate:-9deg}.float.f2{right:6%;top:12%;rotate:8deg}.float.f3{left:12%;bottom:6%;rotate:6deg}.float.f4{right:5%;bottom:7%;rotate:-5deg}
 @media(max-width:700px){.float.f3,.float.f4{display:none}.float{opacity:.85}.hero{min-height:88svh}.seal{width:110px;height:110px;margin-left:auto}}
 </style>
 <header class="hero band" id="top">
-<img class="float f1" src="a/moss-snap.jpg" alt="" data-d="22"><img class="float f2" src="a/b-sim.jpg" alt="" data-d="-30"><img class="float f3" src="a/sadu-post2.jpg" alt="" data-d="18"><img class="float f4" src="a/opti-payday.jpg" alt="" data-d="-16">
+<img class="float f1" src="a/moss-snap.jpg" alt="" data-d="22"><img class="float f2" src="a/b-sim.jpg" alt="" data-d="-30"><img class="float f3" src="a/wahm-installation.jpg" alt="" data-d="18"><img class="float f4" src="a/b-rank.jpg" alt="" data-d="-16">
 <h1 class="word" id="w1" aria-label="Be delusional">BE</h1>
 <p class="word r2" id="w2" aria-hidden="true">DELUSIONAL</p>
+<span class="ul" aria-hidden="true"></span><span class="spark" aria-hidden="true" style="left:30%;top:24%;font-size:clamp(28px,4vw,60px)">✶</span><span class="spark" aria-hidden="true" style="right:28%;top:30%;font-size:clamp(18px,2.4vw,36px);animation-delay:.8s">✶</span>
 <div class="sub in"><p>I'm Yousef. I invent brands, publish my own research, build websites and run AI systems while I sleep. In Arabic and English.</p>
 <svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><circle cx="100" cy="100" r="98" fill="var(--bone)"/><text font-size="16" font-weight="800" fill="var(--co)" letter-spacing="1.6"><textPath href="#c">JEDDAH • BRANDS • HIRE ME • JEDDAH • BRANDS • HIRE ME • </textPath></text><text x="100" y="114" text-anchor="middle" font-size="40" font-weight="900" fill="var(--tom)" font-family="Noto Kufi Arabic">يوسف</text></svg></div>
 </header>
@@ -64,36 +106,37 @@ nav.top a{text-decoration:none}
 <div class="mq" aria-hidden="true"><div>NAMES <b>✶</b> LOGOS <b>✶</b> CAMPAIGNS <b>✶</b> <span class="ar">عربي</span> <b>✶</b> ENGLISH <b>✶</b> RESEARCH <b>✶</b> AI SYSTEMS <b>✶</b> WEBSITES <b>✶</b> DATA <b>✶</b> NAMES <b>✶</b> LOGOS <b>✶</b> CAMPAIGNS <b>✶</b> <span class="ar">عربي</span> <b>✶</b> ENGLISH <b>✶</b> RESEARCH <b>✶</b> AI SYSTEMS <b>✶</b> WEBSITES <b>✶</b> DATA <b>✶</b> </div></div>
 
 <style>
-.ft{background:var(--ink);color:var(--bone)}
+.ft{background:#ff3d8b;color:#fff}
 .ft h2{margin:0;font-size:clamp(60px,11vw,170px);line-height:.85;font-weight:900;font-variation-settings:"wdth" 68}
-.ft h2 b{color:var(--tom)}
-.ft .lede{margin:12px 0 34px;font-size:clamp(17px,1.5vw,21px);max-width:52ch}
+.ft h2 b{color:#FFF1B8}
+.ft .lede{margin:12px 0 34px;font-size:clamp(18px,1.6vw,22px);font-weight:700;max-width:52ch}
 .fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
-.fc{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#17171f;border-radius:14px;overflow:hidden;transition:transform .25s;cursor:pointer;border:0;padding:0;font:inherit;text-align:left}
+.fc{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--bone);border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.18);overflow:hidden;transition:transform .25s;cursor:pointer;border:0;padding:0;font:inherit;text-align:left}
 .fc:hover{transform:translateY(-6px) rotate(-.6deg)}
 .fc img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center top;display:block}
 section,main,footer,.row{scroll-margin-top:64px}
 .fc .t{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
-.fc .k{align-self:flex-start;border:2px solid var(--c);color:var(--c);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:800;letter-spacing:.04em}
+.fc .k{align-self:flex-start;border:2px solid var(--ink);background:var(--c);color:var(--ink);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:800;letter-spacing:.04em}
 .fc .n{font-size:clamp(22px,2.2vw,30px);font-weight:900;line-height:1;font-variation-settings:"wdth" 78}
-.fc .s{font-size:clamp(26px,2.8vw,38px);font-weight:900;line-height:1;color:var(--c);font-variation-settings:"wdth" 72}
+.fc .s{font-size:clamp(26px,2.8vw,38px);font-weight:900;line-height:1;color:var(--tom);font-variation-settings:"wdth" 72}
 .fc p{margin:0;font-size:16px;opacity:.85}
 .fc .go{margin-top:auto;padding-top:8px;font-weight:800;font-size:15px}
-.jump{margin-top:clamp(40px,6vw,80px);border-top:2px solid var(--bone);padding-top:22px}
+.jump{margin-top:clamp(40px,6vw,80px);border-top:2px solid var(--ink);padding-top:22px}
 .jump h3{margin:0 0 14px;font-size:clamp(28px,4vw,52px);font-weight:900;line-height:.9;font-variation-settings:"wdth" 70}
 .jump nav{display:flex;flex-wrap:wrap;gap:10px}
-.jump a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 20px;border-radius:99px;border:2px solid var(--bone);text-decoration:none;font-weight:900;font-size:clamp(17px,1.6vw,22px);font-variation-settings:"wdth" 80;transition:background .2s,color .2s}
-.jump a:hover{background:var(--bone);color:var(--ink)}
-.jump a i{font-style:normal;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.jump a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 20px;border-radius:99px;border:2px solid var(--ink);background:var(--bone);color:var(--ink);text-decoration:none;font-weight:900;font-size:clamp(17px,1.6vw,22px);font-variation-settings:"wdth" 80;transition:background .2s,color .2s}
+.jump a:hover{background:var(--ink);color:var(--bone)}
+.jump a i{font-style:normal;width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
 @media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.fg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.fc{flex:none;width:80vw;scroll-snap-align:start}}
 </style>
 <section class="ft band" id="featured"><div class="in">
+<div class="guide"><span class="st">1 / 9</span><p>Start here. Short on time? These six cards are the short version of everything below, one from each thing I do.</p></div>
 <h2>THE BEST <b>OF IT</b></h2>
-<p class="lede">One pick from each thing I do. Tap a card for the full story.</p>
+<p class="lede">Tap a card for the full story, or use the buttons under them to jump straight to one area.</p>
 <div class="fg" id="fg"></div>
 <div class="jump"><h3>JUMP TO</h3><nav aria-label="Jump to a section">
-<a href="#work" style="--c:#7E1F23"><i></i>Brands</a><a href="#ai" style="--c:#9be15d"><i></i>AI builds</a><a href="#research" style="--c:#ff4b2b"><i></i>Research</a><a href="#web" style="--c:#5fb3ff"><i></i>Websites</a><a href="#biz" style="--c:#ffb703"><i></i>Business</a><a href="#ucf" style="--c:#ffd84d"><i></i>UCF projects</a><a href="#cv" style="--c:#f4f0e6"><i></i>Experience</a><a href="#hi" style="--c:#ff4b2b"><i></i>Say hi</a>
+<a href="#work" style="--c:#7E1F23"><i></i>Brands</a><a href="#ai" style="--c:#1f3bff"><i></i>AI builds</a><a href="#research" style="--c:#d81b6a"><i></i>Research</a><a href="#web" style="--c:#1f3bff"><i></i>Websites</a><a href="#biz" style="--c:#d81b6a"><i></i>Business</a><a href="#ucf" style="--c:#ffd84d"><i></i>UCF projects</a><a href="#cv" style="--c:#f4f0e6"><i></i>Experience</a><a href="#hi" style="--c:#1f3bff"><i></i>Say hi</a>
 </nav></div>
 </div></section>
 
@@ -138,11 +181,11 @@ section,main,footer,.row{scroll-margin-top:64px}
 @media (hover:none),(max-width:760px){#pv{display:none}.row .bd{grid-template-columns:minmax(0,1fr)}}
 </style>
 <img id="pv" alt="" aria-hidden="true">
-<section class="lst band" id="ai" style="--bg:#0d0d12;--fg:#f4f0e6;--acc:#9be15d"><div class="in"><h2>BUILT WITH AI</h2><p class="lede">Systems that run on their own, tools anyone can use, and edits I directed by prompt. Hover for a peek, click to open.</p><div id="l-ai"></div></div></section>
-<section class="lst band" id="research" style="--bg:#ff4b2b;--fg:#0d0d12;--acc:#f4f0e6"><div class="in"><h2>RESEARCH</h2><p class="lede">My own data analysis, and the published evidence behind everything I make.</p><div id="l-res"></div></div></section>
-<section class="lst band" id="web" style="--bg:#f4f0e6;--fg:#0d0d12;--acc:#1f3bff"><div class="in"><h2>WEBSITES</h2><p class="lede">Built by hand: hosting, WordPress, Elementor, SEO, Google profile.</p><div id="l-web"></div></div></section>
-<section class="lst band" id="biz" style="--bg:#0d0d12;--fg:#f4f0e6;--acc:#ffb703"><div class="in"><h2>BUSINESS</h2><p class="lede">Pricing a startup, running a store.</p><div id="l-biz"></div></div></section>
-<section class="lst band" id="ucf" style="--bg:#1f3bff;--fg:#f4f0e6;--acc:#ffd84d"><div class="in"><h2>CAMPUS</h2><p class="lede">B.S. Marketing, University of Central Florida, December 2025, GPA 3.57.</p><div id="l-ucf"></div></div></section>
+<section class="lst band" id="ai" style="--bg:#7b3cff;--fg:#f4f0e6;--acc:#c6f432"><div class="in"><div class="guide"><span class="st">3 / 9</span><p>Now the systems. Claude runs them, but I designed every one: what it does, its rules and how it checks itself. Tap a row to open it.</p></div><h2>BUILT WITH AI</h2><p class="lede">Systems that run on their own, tools anyone can use, and edits I directed by prompt. Hover for a peek, click to open.</p><div id="l-ai"></div></div></section>
+<section class="lst band" id="research" style="--bg:#c6f432;--fg:#0d0d12;--acc:#3b0ca8"><div class="in"><div class="guide"><span class="st">4 / 9</span><p>Everything above starts here. This is my own data analysis, plus the published sources I check before I make anything.</p></div><h2>RESEARCH</h2><p class="lede">My own data analysis, and the published evidence behind everything I make.</p><div id="l-res"></div></div></section>
+<section class="lst band" id="web" style="--bg:#f4f0e6;--fg:#0d0d12;--acc:#1f3bff"><div class="in"><div class="guide"><span class="st">5 / 9</span><p>Proof it works off social media too: a real store's website and Google profile that I built and ran, with the numbers.</p></div><h2>WEBSITES</h2><p class="lede">Built by hand: hosting, WordPress, Elementor, SEO, Google profile.</p><div id="l-web"></div></div></section>
+<section class="lst band" id="biz" style="--bg:#19d3c5;--fg:#0d0d12;--acc:#3b0ca8"><div class="in"><div class="guide"><span class="st">6 / 9</span><p>Before the AI and the brands, I priced and sold for real businesses. This is that side.</p></div><h2>BUSINESS</h2><p class="lede">Pricing a startup, running a store.</p><div id="l-biz"></div></div></section>
+<section class="lst band" id="ucf" style="--bg:#1f3bff;--fg:#f4f0e6;--acc:#ffd84d"><div class="in"><div class="guide"><span class="st">7 / 9</span><p>Where it started: my university projects, from survey research to a business simulation we won.</p></div><h2>CAMPUS</h2><p class="lede">B.S. Marketing, University of Central Florida, December 2025, GPA 3.57.</p><div id="l-ucf"></div></div></section>
 <style>
 .cv{background:var(--bone);color:var(--ink)}
 .cv h2{font-size:clamp(40px,6vw,88px);line-height:.9;margin:0 0 6px;font-weight:900;font-variation-settings:"wdth" 70}
@@ -156,7 +199,7 @@ section,main,footer,.row{scroll-margin-top:64px}
 .nums b{display:block;font-size:clamp(40px,5vw,70px);font-weight:900;line-height:1;font-variation-settings:"wdth" 70}
 @media(max-width:760px){.r{grid-template-columns:minmax(0,1fr);gap:4px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="cv band" id="cv"><div class="in">
+<section class="cv band" id="cv"><div class="in"><div class="guide"><span class="st">8 / 9</span><p>Almost done. Here's where I've worked and studied, in one list.</p></div>
 <h2>The boring but important bit.</h2><p class="note">Recruiters, this one's for you. No animations here. Okay, one.</p>
 <div class="rows">
 <div class="r"><span>Sept 2024 to Feb 2025</span><b>Marketing and Operations, Detailing For You, Orlando</b><span>Social content, competitor pricing, a subscription plan, flyers, local acquisition.</span></div>
@@ -175,8 +218,20 @@ section,main,footer,.row{scroll-margin-top:64px}
 .hi a.m{display:block;font-size:clamp(30px,7vw,110px);font-weight:900;line-height:1;text-decoration:none;font-variation-settings:"wdth" 70;word-break:break-all;transition:font-variation-settings .4s}
 .hi a.m:hover{font-variation-settings:"wdth" 125;color:var(--bone)}
 .hi .ln{margin-top:20px;font-weight:700}
+.hi .end{margin:0 0 24px;font-size:clamp(56px,10vw,150px);line-height:.85;font-weight:900;font-variation-settings:"wdth" 68}
+.recap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:3px solid var(--ink);padding-top:18px}
+.recap b{display:block;font-size:clamp(24px,2.6vw,36px);font-weight:900;font-variation-settings:"wdth" 75;line-height:1.05;margin-bottom:6px}
+.hi .ask{font-size:clamp(20px,2vw,28px)!important;font-weight:800;margin:36px 0 16px!important;max-width:30ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{min-height:52px;display:inline-flex;align-items:center;padding:10px 24px;border-radius:99px;background:var(--ink);color:var(--bone);font-weight:900;font-size:19px;text-decoration:none;border:2px solid var(--ink)}
+.cta a+a{background:none;color:var(--ink)}
+@media(max-width:760px){.recap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<footer class="hi band" id="hi"><p>Delusional enough to start. Serious enough to finish.</p><a class="m" href="mailto:yalhamori@gmail.com">yalhamori@gmail.com</a>
+<footer class="hi band" id="hi"><div class="in" style="text-align:left"><div class="guide"><span class="st">9 / 9</span><p>That's the tour.</p></div><h2 class="end">SO, IN SHORT</h2>
+<div class="recap"><div><b>I research it.</b>My own data, with every source linked.</div><div><b>I build it.</b>Brands, websites and AI systems that run on their own.</div><div><b>I sell it.</b>Pricing, stores and campaigns, in Arabic and English.</div></div>
+<p class="ask">If you need someone who does all three, I'd like to hear about it.</p>
+<div class="cta"><a href="mailto:yalhamori@gmail.com">Email me</a><a href="https://www.linkedin.com/in/yousefalhamori">LinkedIn</a><a href="Yousef-AlHamori-Resume.pdf" download>Download my resume</a></div></div>
+<p style="margin-top:60px">Delusional enough to start. Serious enough to finish.</p><a class="m" href="mailto:yalhamori@gmail.com">yalhamori@gmail.com</a>
 <p class="ln"><a href="https://www.linkedin.com/in/yousefalhamori">linkedin.com/in/yousefalhamori</a> · Jeddah, Saudi Arabia · <span class="ar">يوسف الحموري</span></p></footer>
 
 <script src="y.js"></script>
@@ -192,7 +247,7 @@ const B=[
 {id:'albaik',n:'ALBAIK',ar:'البيك',bg:'#D52B1E',fg:'#FFF4E0',tag:'Real brand · Unsolicited concept, not affiliated',camp:'Halftime Box',camp_ar:'بوكس الشوط',
  p:'Order at kickoff, eat at halftime. I kept the real logo and moved the brand into a stadium at night: red seats, floodlights, a scoreboard that reads hunger 0.',
  chips:['Night Match direction','Box design','Scoreboard post','Launch grid'],imgs:['albaik-post1','albaik-post2','albaik-post3','albaik-board','albaik-grid']},
-{id:'wahm',n:'WAHM',ar:'وهم',bg:'#1A1A1A',fg:'#E5E4E0',tag:'Brand I invented · Eyewear',camp:'Glasses shown like art',camp_ar:'',
+{id:'wahm',n:'WAHM',ar:'وهم',bg:'#D9CDB8',fg:'#ffffff',tag:'Brand I invented · Eyewear',camp:'Glasses shown like art',camp_ar:'',
  p:'WAHM means illusion. Every image is a gallery set: a sand dune frozen inside a concrete hall, a stone camel with a robot arm holding up the sunglasses, still faces, no smiles. Statement frames up front, a thin steel line for every day.',
  chips:['Name','Art direction','Frame range','Steel line','Pebble case','Brand board'],imgs:['wahm-hero','wahm-installation','wahm-editorial','wahm-lineup','wahm-steel','wahm-steeleditorial','wahm-pack','wahm-board']}];
 document.getElementById('work').innerHTML=B.map(b=>`<section class="brand band" id="${b.id}" style="background:${b.bg};--fg:${b.fg};--bg:${b.bg}"><div class="in">
@@ -204,14 +259,74 @@ const rows=(id,arr,f)=>document.getElementById(id).innerHTML=arr.map(x=>{const r
 const strip=(id,arr)=>{const el=document.getElementById(id),d=document.createElement('div');d.className='strip';d.innerHTML=arr.flatMap(x=>[x.img,...(x.more||[])]).filter(Boolean).map(m=>`<img src="a/${m}.jpg" alt="" loading="lazy" data-go="${m}">`).join('');el.before(d);d.onclick=e=>{const g=e.target.dataset.go;if(!g)return;const r=[...el.querySelectorAll('.row')].find(r=>r.innerHTML.includes('a/'+g+'.jpg'));if(r){if(!r.classList.contains('open'))r.click();r.scrollIntoView({behavior:'smooth',block:'start'})}}};
 rows('l-ai',Y.builds,x=>({n:x.n,tag:x.tag,num:x.num}));rows('l-res',Y.research,x=>({n:x.t,tag:x.k}));rows('l-web',Y.web,x=>({n:x.n,tag:x.tag,num:x.num}));rows('l-biz',Y.biz,x=>({n:x.n,tag:x.tag,num:x.num}));rows('l-ucf',Y.ucf,x=>({n:x.n,tag:x.t}));strip('l-ai',Y.builds);strip('l-res',Y.research);strip('l-web',Y.web);strip('l-biz',Y.biz);strip('l-ucf',Y.ucf);
 const F=[
- {k:'Research',c:'#ff4b2b',img:'opti-payday',n:'Payday week, in the data',s:'+25%',p:'My own analysis of 4.5 years of SAMA card data: spending jumps in the week of the government salary day.',to:'#research'},
- {k:'AI build',c:'#9be15d',img:'b-sim',n:'An AI that trades on paper',s:'+5.38%',p:'A 5,000 SAR paper fund Claude runs alone on the Saudi market, in 29 trading days. 14 wins, 12 losses.',to:'#ai'},
+ {k:'Research',c:'#d81b6a',img:'opti-payday',n:'Payday week, in the data',s:'+25%',p:'My own analysis of 4.5 years of SAMA card data: spending jumps in the week of the government salary day.',to:'#research'},
+ {k:'AI build',c:'#7fb3ff',img:'b-sim',n:'An AI that trades on paper',s:'+5.38%',p:'A 5,000 SAR paper fund Claude runs alone on the Saudi market, in 29 trading days. 14 wins, 12 losses.',to:'#ai'},
  {k:'Brand',c:'#ffc72c',img:'albaik-post2',n:'ALBAIK Halftime Box',s:'ALBAIK 1, Hunger 0',p:'A real brand moved into a stadium at night: order at kickoff, eat at halftime. Unsolicited concept.',href:'work/albaik/'},
- {k:'Website',c:'#5fb3ff',img:'wns-home',n:'A water store, found on Google',s:'+123%',p:'Built the bilingual store from zero and ran its Google profile: 2,105 profile views, 115 calls.',to:'#web'},
- {k:'Business',c:'#ffb703',img:'dfy-plan',n:'Pricing a detailing startup',s:'$80 / month',p:'Set the prices from competitor research and a monthly plan that turns one visit into repeat revenue.',to:'#biz'},
- {k:'UCF',c:'#ffd84d',img:'ucf-cantopia',n:'Cantopia simulation',s:'1st of 4',p:'Ran a simulated fragrance company against three rivals: $36.9M revenue, $952K net income.',to:'#ucf'}];
+ {k:'Website',c:'#7fb3ff',img:'wns-home',n:'A water store, found on Google',s:'+123%',p:'Built the bilingual store from zero and ran its Google profile: 2,105 profile views, 115 calls.',to:'#web'},
+ {k:'Business',c:'#FFF1B8',img:'dfy-plan',n:'Pricing a detailing startup',s:'$80 / month',p:'Set the prices from competitor research and a monthly plan that turns one visit into repeat revenue.',to:'#biz'},
+ {k:'UCF',c:'#FFF1B8',img:'ucf-cantopia',n:'Cantopia simulation',s:'1st of 4',p:'Ran a simulated fragrance company against three rivals: $36.9M revenue, $952K net income.',to:'#ucf'}];
 document.getElementById('fg').innerHTML=F.map(f=>`<a class="fc" style="--c:${f.c}" href="${f.href||f.to}" ${f.to?`data-to="${f.to}" data-img="${f.img}"`:''}><img src="a/${f.img}.jpg" alt="${f.n}" loading="lazy"><div class="t"><span class="k">${f.k}</span><span class="n">${f.n}</span><span class="s">${f.s}</span><p>${f.p}</p><span class="go">${f.href?'Full case study →':'See it ↓'}</span></div></a>`).join('');
 document.getElementById('fg').addEventListener('click',e=>{const a=e.target.closest('a[data-to]');if(!a)return;e.preventDefault();const sec=document.querySelector(a.dataset.to);const r=[...sec.querySelectorAll('.row')].find(r=>r.dataset.img===a.dataset.img);if(r&&!r.classList.contains('open'))r.click();(r||sec).scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',a.dataset.to)});
+{const fb=document.querySelector('#work .brand .in');if(fb)fb.insertAdjacentHTML('afterbegin','<div class="guide"><span class="st">2 / 9</span><p>Next, the brands: three I invented from nothing and one real brand I pitched a campaign to. Swipe the photos, or open a case study.</p></div>')}
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(100*h.scrollTop/(h.scrollHeight-innerHeight))+'%'},{passive:true});
+
+(function(){
+ const MODE=(new URLSearchParams(location.search).get('line')||'b');document.documentElement.classList.add('js');
+ const NS='http://www.w3.org/2000/svg';const gs=()=>[...document.querySelectorAll('.guide')];
+ if(MODE==='c'){ // sticky tour pill, no long line
+  const el=document.createElement('div');el.className='tour';document.body.append(el);
+  const upd=()=>{const g=gs();let k=0;g.forEach((x,i)=>{if(x.getBoundingClientRect().top<innerHeight*.7)k=i});
+   const t=g[k].querySelector('p').textContent;el.innerHTML='<div class="dots">'+g.map((x,i)=>(i?'<i class="'+(i<=k?'on':'')+'"></i>':'')+'<b class="'+(i<=k?'on':'')+'"></b>').join('')+'</div>'+(k+1)+' / 9 · '+t;
+   el.style.opacity=scrollY>innerHeight*.6?1:0};
+  addEventListener('scroll',upd,{passive:true});setTimeout(upd,300);return}
+ const svg=document.createElementNS(NS,'svg');svg.id='thread';document.body.append(svg);
+ let L=[],P=[],tot=0,stops=[];
+ function build(){
+  const g=gs();if(!g.length)return;const Z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;window.__Z=Z;const H=document.documentElement.scrollHeight/Z;svg.setAttribute('height',H);svg.style.height=H+'px';svg.setAttribute('width',innerWidth/Z);
+  stops=g.map(x=>{const b=x.querySelector('.st').getBoundingClientRect();return{x:(b.left+b.width/2)/Z,y:(b.top+scrollY+b.height/2)/Z,el:x}});
+  const gx=Math.max(10,stops[0].x-Math.min(44,stops[0].x*.6));
+  // points
+  P=[];const y0=stops[0].y,yN=stops[stops.length-1].y;
+  for(let i=0;i<stops.length;i++){const s=stops[i];
+   if(MODE==='b'&&i>0){const a=stops[i-1];const seg=s.y-a.y;const n=Math.max(8,Math.round(seg/18));
+    for(let k=1;k<n;k++){const t=k/n,y=a.y+seg*t;const amp=Math.min(26,gx-6);P.push([gx+Math.sin(t*Math.PI*Math.max(2,Math.round(seg/700))*2)*amp*Math.sin(t*Math.PI),y])}}
+   else if(i>0)P.push([gx,s.y-40]);
+   P.push([gx,s.y-(MODE==='b'?0:18)]);P.push([s.x-23,s.y]);P.push([gx,s.y+(MODE==='b'?0:18)]);
+  }
+  L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));tot=L[L.length-1];
+  const d='M'+P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L');
+  const dash=MODE==='b'?'stroke-dasharray="2 10" stroke-linecap="round"':'';
+  const LC=new URLSearchParams(location.search).get('lc')||'b';
+  let grad='',FILL='#FFF1B8',OUT='#0d0d12',MK='#FFF1B8';
+  if(LC==='a'){const H2=document.documentElement.scrollHeight;const soft=[...document.querySelectorAll('#research,.cv')].map(e=>{const r=e.getBoundingClientRect();return[(r.top+scrollY)/H2,(r.bottom+scrollY)/H2]}).sort((a,b)=>a[0]-b[0]);
+   let st='';soft.forEach(([a,b])=>{st+=`<stop offset="${a}" stop-color="#FFF1B8"/><stop offset="${a}" stop-color="#1f3bff"/><stop offset="${b}" stop-color="#1f3bff"/><stop offset="${b}" stop-color="#FFF1B8"/>`});
+   grad=`<defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H2}"><stop offset="0" stop-color="#FFF1B8"/>${st}<stop offset="1" stop-color="#FFF1B8"/></linearGradient></defs>`;FILL='url(#lg)'}
+  if(LC==='b'){FILL='#ffffff';MK='#ffffff'}
+  if(LC==='c'){FILL='#0d0d12';OUT='#ffffff';MK='#0d0d12'}
+  svg.innerHTML=grad+`<path d="${d}" fill="none" stroke="rgba(13,13,18,.28)" stroke-width="3" ${MODE==='b'?'stroke-dasharray="2 9" stroke-linecap="round"':''}/>
+   <path id="tq" d="${d}" fill="none" stroke="${OUT}" stroke-width="${MODE==='b'?9:8}" stroke-linecap="round" stroke-linejoin="round"/>
+   <path id="tf" d="${d}" fill="none" stroke="${FILL}" stroke-width="${MODE==='b'?5:4}" stroke-linecap="round" stroke-linejoin="round"/>
+   ${MODE==='b'?`<g id="mk"><circle r="13" fill="${MK}" stroke="${OUT}" stroke-width="3"/><circle r="4" fill="${OUT}"/></g>`:''}`;
+  document.documentElement.dataset.lc=LC;
+  ['tq','tf'].forEach(id=>{const p=svg.querySelector('#'+id);p.style.strokeDasharray=tot;p.style.strokeDashoffset=tot});upd()}
+ function lenAtY(y){let i=P.findIndex(p=>p[1]>=y);if(i<=0)return i===0?0:tot;const a=P[i-1],b=P[i];const t=(y-a[1])/((b[1]-a[1])||1);return L[i-1]+(L[i]-L[i-1])*Math.max(0,Math.min(1,t))}
+ function ptAt(l){let i=L.findIndex(v=>v>=l);if(i<=0)return P[Math.max(0,i)];const t=(l-L[i-1])/((L[i]-L[i-1])||1);return[P[i-1][0]+(P[i][0]-P[i-1][0])*t,P[i-1][1]+(P[i][1]-P[i-1][1])*t]}
+ function upd(){if(!tot)return;const y=(scrollY+innerHeight*.62)/(window.__Z||1);const l=Math.min(tot,lenAtY(y));
+  ['tq','tf'].forEach(id=>svg.querySelector('#'+id).style.strokeDashoffset=tot-l);
+  const mk=svg.querySelector('#mk');if(mk){const p=ptAt(l);mk.setAttribute('transform',`translate(${p[0]},${p[1]})`)}
+  stops.forEach(s=>s.el.classList.toggle('wait',s.y>y+4))}
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',build);addEventListener('load',build);setTimeout(build,400);setTimeout(build,1500);
+ new ResizeObserver(()=>{clearTimeout(window.__tb);window.__tb=setTimeout(build,200)}).observe(document.body);
+})();
+{const sd=new URLSearchParams(location.search).get('sand');if(sd){const c=sd==='toasted'?'#B89B6E':'#D9CDB8';const st=document.createElement('style');st.textContent=`
+#web{--bg:${c}!important;--fg:#fff!important;--acc:#0d0d12!important;--gc:#0d0d12}#web .lst,#web{background:${c}!important;color:#fff!important}
+#web .lede b,#cv .note b{color:#0d0d12}
+.cv{background:${c}!important;color:#fff!important}.cv .note{color:#fff!important}#cv{--gc:#0d0d12!important}
+.rows{border-top-color:#fff!important}.r{border-bottom-color:rgba(255,255,255,.7)!important}.r span:first-child{color:#0d0d12;font-weight:700}
+.nums div{border-top-color:#0d0d12!important}.nums b{color:#0d0d12}`;document.head.append(st);
+document.querySelector('#web .lede').innerHTML='Built <b>by hand</b>: hosting, WordPress, Elementor, SEO, Google profile.';
+document.querySelector('#cv .note').innerHTML='Recruiters, this one\'s <b>for you</b>. No animations here. Okay, one.'}}
+{const g=new URLSearchParams(location.search).get('g');if(g){const q=new URLSearchParams(location.search),t=q.get('t'),k=q.get('k');const st=document.createElement('style');st.textContent=`#research{--bg:#${g}!important;${t?`--fg:#${t}!important;--acc:#${k}!important;--gc:#${k}!important`:''}}.cv{background:#${g}!important}`;document.head.append(st)}}
 const pv=document.getElementById('pv');
 document.addEventListener('pointerover',e=>{const r=e.target.closest('.row');if(r&&!r.classList.contains('open')&&r.dataset.img){if(pv.dataset.cur!==r.dataset.img){pv.src='a/'+r.dataset.img+'.jpg';pv.dataset.cur=r.dataset.img;SFX.tap()}pv.style.opacity=1}else pv.style.opacity=0});
 addEventListener('pointermove',e=>{pv.style.transform=`translate(${e.clientX+24}px,${e.clientY-120}px) rotate(-4deg)`});

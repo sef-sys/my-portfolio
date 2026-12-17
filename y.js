@@ -82,7 +82,7 @@ window.SFX=(()=>{
  const EMB={'b-rank':'a/w-rank.html','wrapped':'a/w-wrapped.html'};
  const LBL={'b-rank':'▶ Try the ranking','wrapped':'▶ Flip through my Wrapped'};
  const key=img=>{const m=(img.getAttribute('src')||'').match(/([\w-]+)\.jpg$/);return m&&EMB[m[1]]?m[1]:null};
- const skip=img=>img.closest('#pit,#pv,#lv,#big,.strip,.gridimg,[data-noembed]');
+ const skip=img=>img.closest('#pit,#pv,#lv,#big,.strip,.gridimg,.float,[data-noembed]');
  function mark(root){(root.querySelectorAll?root:document).querySelectorAll('img').forEach(img=>{const k=key(img);if(!k||skip(img)||img.dataset.emb)return;img.dataset.emb=k;img.style.cursor='zoom-in';img.title=LBL[k];RO.observe(img)})}
  const RO=new ResizeObserver(es=>es.forEach(e=>{const img=e.target;if(img.dataset.btn||e.contentRect.width<180)return;img.dataset.btn=1;RO.unobserve(img);
   const b=document.createElement('button');b.type='button';b.textContent=LBL[img.dataset.emb];b.className='y-embtn';b.dataset.k=img.dataset.emb;img.insertAdjacentElement('afterend',b)}));
