@@ -8,8 +8,6 @@
 <meta property="og:image" content="https://www.yousefalhamori.com/og-image.jpg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-
-<meta name="claude:search" content="A portfolio told as a phone chat conversation. Visitors tap quick-reply chips such as show me your work, what have you built with AI, your research or what makes you different, and answers arrive as chat bubbles with typing dots, photos, voice-note style cards and a contact card. Teal chat header, patterned chat wallpaper.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Noto+Sans+Arabic:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -85,7 +83,7 @@ exp:{q:'Experience?',a:[`📍 Detailing For You, Orlando (2024–25): content, p
 contact:{q:'How do I reach you?',a:[`<div class="card"><span class="big">yalhamori@gmail.com</span><a href="mailto:yalhamori@gmail.com">Email me</a><a href="https://www.linkedin.com/in/yousefalhamori">linkedin.com/in/yousefalhamori</a><small>Jeddah, Saudi Arabia</small></div>`,`Talk soon 🤝`],n:['work','why']}};
 const card=x=>`${x.vid?`<video src="a/${x.vid}.mp4" poster="a/${x.img}.jpg" controls playsinline preload="none" style="width:min(300px,70vw);border-radius:8px;display:block;margin-bottom:6px"></video>`:x.img?`<img src="a/${x.img}.jpg" alt="${x.n||x.t}" style="width:min(320px,70vw)">`:''}<b>${x.n||x.t}</b><br>${x.d}${x.num?`<br><b style="color:#0d5c55">${x.num}</b>`:''}${x.url?`<br><a href="${x.url}">${x.url.replace('https://','')}</a>`:''}`;
 T.ai={q:'What have you built with AI?',a:[`A lot 😅 Here are the big ones.`,...Y.builds.slice(0,4).map(card)],n:['ai2','research','web']};
-T.ai2={q:'Show me the rest',a:Y.builds.slice(4).map(card).concat([`All of it built by directing Claude: I design the system, the rules and the checks.`]),n:['research','web','contact']};
+T.ai2={q:'Show me the rest',a:Y.builds.slice(4).map(card).concat([`I design every system: what it does, its rules and its checks.`]),n:['research','web','contact']};
 T.research={q:'Your research?',a:[`I run Opti, a research page for Saudi small businesses. Every fact goes back to its source.`,...Y.research.map(card)],n:['web','ai','numbers']};
 T.web={q:'Websites?',a:[`I build them by hand.`,...Y.web.map(card)],n:['biz','ucf','contact']};
 T.biz={q:'Business side?',a:[`I've priced a startup and run a store floor.`,...Y.biz.map(card)],n:['ai','ucf','contact']};

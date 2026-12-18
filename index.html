@@ -8,8 +8,6 @@
 <meta property="og:image" content="https://www.yousefalhamori.com/og-image.jpg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-
-<meta name="claude:search" content="A loud kinetic-type portfolio. Giant letters stretch and thicken as the cursor passes, brand work sits in full-bleed colour bands with sideways galleries, AI builds, research, websites and campus projects open from huge hover lists, and a deadpan section holds the CV. Cobalt blue, bone white and tomato red.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Noto+Kufi+Arabic:wght@500;900&display=swap" rel="stylesheet">
 <style>
@@ -183,7 +181,7 @@ section,main,footer,.row{scroll-margin-top:64px}
 @media (hover:none),(max-width:760px){#pv{display:none}.row .bd{grid-template-columns:minmax(0,1fr)}}
 </style>
 <img id="pv" alt="" aria-hidden="true">
-<section class="lst band" id="ai" style="--bg:#7b3cff;--fg:#f4f0e6;--acc:#c6f432"><div class="in"><div class="guide"><span class="st">3 / 9</span><p>Now the systems. Claude runs them, but I designed every one: what it does, its rules and how it checks itself. Tap a row to open it.</p></div><h2>BUILT WITH AI</h2><p class="lede">Systems that run on their own, tools anyone can use, and edits I directed by prompt. Hover for a peek, click to open.</p><div id="l-ai"></div></div></section>
+<section class="lst band" id="ai" style="--bg:#7b3cff;--fg:#f4f0e6;--acc:#c6f432"><div class="in"><div class="guide"><span class="st">3 / 9</span><p>Now the systems. They run on their own, but I designed every one: what it does, its rules and how it checks itself. Tap a row to open it.</p></div><h2>BUILT WITH AI</h2><p class="lede">Systems that run on their own, tools anyone can use, and edits I directed by prompt. Hover for a peek, click to open.</p><div id="l-ai"></div></div></section>
 <section class="lst band" id="research" style="--bg:#c6f432;--fg:#0d0d12;--acc:#3b0ca8"><div class="in"><div class="guide"><span class="st">4 / 9</span><p>Everything above starts here. This is my own data analysis, plus the published sources I check before I make anything.</p></div><h2>RESEARCH</h2><p class="lede">My own data analysis, and the published evidence behind everything I make.</p><div id="l-res"></div></div></section>
 <section class="lst band" id="web" style="--bg:#f4f0e6;--fg:#0d0d12;--acc:#1f3bff"><div class="in"><div class="guide"><span class="st">5 / 9</span><p>Proof it works off social media too: a real store's website and Google profile that I built and ran, with the numbers.</p></div><h2>WEBSITES</h2><p class="lede">Built by hand: hosting, WordPress, Elementor, SEO, Google profile.</p><div id="l-web"></div></div></section>
 <section class="lst band" id="biz" style="--bg:#19d3c5;--fg:#0d0d12;--acc:#3b0ca8"><div class="in"><div class="guide"><span class="st">6 / 9</span><p>Before the AI and the brands, I priced and sold for real businesses. This is that side.</p></div><h2>BUSINESS</h2><p class="lede">Pricing a startup, running a store.</p><div id="l-biz"></div></div></section>
@@ -263,7 +261,7 @@ const strip=(id,arr)=>{const el=document.getElementById(id),d=document.createEle
 rows('l-ai',Y.builds,x=>({n:x.n,tag:x.tag,num:x.num}));rows('l-res',Y.research,x=>({n:x.t,tag:x.k}));rows('l-web',Y.web,x=>({n:x.n,tag:x.tag,num:x.num}));rows('l-biz',Y.biz,x=>({n:x.n,tag:x.tag,num:x.num}));rows('l-ucf',Y.ucf,x=>({n:x.n,tag:x.t}));strip('l-ai',Y.builds);strip('l-res',Y.research);strip('l-web',Y.web);strip('l-biz',Y.biz);strip('l-ucf',Y.ucf);
 const F=[
  {k:'Research',c:'#d81b6a',img:'opti-payday',n:'Payday week, in the data',s:'+25%',p:'My own analysis of 4.5 years of SAMA card data: spending jumps in the week of the government salary day.',to:'#research'},
- {k:'AI build',c:'#7fb3ff',img:'b-sim',n:'An AI that trades on paper',s:'+5.38%',p:'A 5,000 SAR paper fund Claude runs alone on the Saudi market, in 29 trading days. 14 wins, 12 losses.',to:'#ai'},
+ {k:'AI build',c:'#7fb3ff',img:'b-sim',n:'An AI that trades on paper',s:'+5.38%',p:'A 5,000 SAR paper fund an AI runs alone on the Saudi market, in 29 trading days. 14 wins, 12 losses.',to:'#ai'},
  {k:'Brand',c:'#FFF1B8',img:'wahm-hero',n:'WAHM eyewear',s:'Glasses as art',p:'An eyewear brand I invented, shot like a gallery: a sand dune frozen inside a concrete hall.',href:'work/wahm/'},
  {k:'Website',c:'#7fb3ff',img:'wns-home',n:'A water store, found on Google',s:'+123%',p:'Built the bilingual store from zero and ran its Google profile: 2,105 profile views, 115 calls.',to:'#web'},
  {k:'Business',c:'#FFF1B8',img:'dfy-plan',n:'Pricing a detailing startup',s:'$80 / month',p:'Set the prices from competitor research and a monthly plan that turns one visit into repeat revenue.',to:'#biz'},

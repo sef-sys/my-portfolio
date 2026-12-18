@@ -1,7 +1,7 @@
 /* "Play a game": a tiny air-hockey table. Every goal Yousef scores on you shows something about him. */
 (function(){
 const FACTS=[
- {img:'b-sim',t:'My AI trades on paper',d:'Claude runs a 5,000 SAR paper fund on the Saudi market by itself. +5.38% in 29 trading days.',to:'#ai'},
+ {img:'b-sim',t:'My AI trades on paper',d:'An AI runs a 5,000 SAR paper fund on the Saudi market by itself. +5.38% in 29 trading days.',to:'#ai'},
  {img:'opti-payday',t:'Card spending jumps 25% in payday week',d:'My own analysis of four and a half years of SAMA card data.',to:'#research'},
  {img:'wahm-installation',t:'WAHM',d:'An eyewear brand I invented. The store is a gallery, and that stone camel holds the sunglasses.',to:'work/wahm/'},
  {img:'albaik-post2',t:'ALBAIK 1, Hunger 0',d:'My Halftime Box concept for a real brand: order at kickoff, eat at halftime. Not affiliated.',to:'work/albaik/'},
