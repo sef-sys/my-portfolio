@@ -49,34 +49,85 @@ ucf:[
 
 /* ---------- Sound: synthesised with Web Audio, no files. Starts only after the visitor's first click or tap. ---------- */
 window.SFX=(()=>{
- let ctx=null,on=true;
+ /* Soft sound design: warm plucks in one pentatonic key, airy filtered-noise swooshes,
+    a gentle room reverb, everything low-passed so nothing clatters. */
+ let ctx=null,on=true,M=null;
  try{on=localStorage.getItem('ya-sfx')!=='off'}catch(e){}
- const ac=()=>{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}if(ctx.state==='suspended')ctx.resume();return ctx};
- addEventListener('pointerdown',()=>{if(on)ac()},{once:true,capture:true});
- const env=(g,t,a,d,v)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)};
- function tone(f,d=.08,type='sine',v=.12,f2,delay=0){const c=on&&ac();if(!c)return;const t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);env(g,t,.005,d,v);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.05)}
- function noise(d=.25,v=.08,from=800,to=3000,q=1){const c=on&&ac();if(!c)return;const t=c.currentTime,n=c.sampleRate*d,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+d);const g=c.createGain();env(g,t,.02,d,v);s.connect(f).connect(g).connect(c.destination);s.start(t)}
+ const KEY=[293.66,329.63,369.99,440,493.88,587.33,659.25,739.99,880,987.77,1174.66];
+ function build(c){
+  const out=c.createGain();out.gain.value=2.1;
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;lp.Q.value=.5;
+  const comp=c.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=18;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.25;
+  const dry=c.createGain(),wet=c.createGain();wet.gain.value=.32;
+  const len=Math.floor(c.sampleRate*1.8),ir=c.createBuffer(2,len,c.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);let lpS=0;for(let i=0;i<len;i++){const n=Math.random()*2-1;lpS+= (n-lpS)*.35;d[i]=lpS*Math.pow(1-i/len,3.2)}}
+  const rv=c.createConvolver();rv.buffer=ir;
+  dry.connect(lp);wet.connect(rv).connect(lp);lp.connect(comp).connect(out).connect(c.destination);
+  // soft noise bed (brown-ish) reused by every swoosh
+  const nl=c.sampleRate*3,nb=c.createBuffer(1,nl,c.sampleRate),nd=nb.getChannelData(0);let last=0;
+  for(let i=0;i<nl;i++){const w=Math.random()*2-1;last=(last+.04*w)/1.04;nd[i]=last*3.2}
+  return {c,dry,wet,nb}
+ }
+ const ac=()=>{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();M=build(ctx)}if(ctx.state==='suspended')ctx.resume();return ctx};
+ addEventListener('pointerdown',()=>{if(on){ac();amb()}},{once:true,capture:true});
+ const send=(node,pan=0,rev=1)=>{const p=M.c.createStereoPanner?M.c.createStereoPanner():null;let n=node;if(p){p.pan.value=pan;node.connect(p);n=p}n.connect(M.dry);const s=M.c.createGain();s.gain.value=rev;n.connect(s).connect(M.wet)};
+ // a soft "kalimba" note: sine + quiet octave, quick attack, long gentle tail
+ function pluck(f,v=.05,d=.6,delay=0,pan=0){const c=on&&ac();if(!c)return;const t=c.currentTime+.005+delay,g=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(3200,f*4);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(v*.35,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  [[f,1],[f*2.001,.18],[f*.5,.12]].forEach(([fr,a])=>{const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.value=fr;og.gain.value=a;o.connect(og).connect(lp);o.start(t);o.stop(t+d+.05)});
+  lp.connect(g);send(g,pan,1)}
+ // an airy swoosh: filtered noise with a smooth swell, moving across the stereo field
+ function air(d=.4,from=300,to=1400,v=.05,pan0=-.4,pan1=.4,q=.8){const c=on&&ac();if(!c)return;const t=c.currentTime+.005,s=c.createBufferSource();s.buffer=M.nb;
+  const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+d*.7);f.frequency.exponentialRampToValueAtTime(from*1.2,t+d);
+  const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.42);g.gain.linearRampToValueAtTime(0,t+d);
+  let n=g;if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.setValueAtTime(pan0,t);p.pan.linearRampToValueAtTime(pan1,t+d);g.connect(p);n=p}
+  s.connect(f).connect(g);n.connect(M.dry);const w=c.createGain();w.gain.value=.6;n.connect(w).connect(M.wet);s.start(t,Math.random()*1.5);s.stop(t+d+.05)}
+ // a felt "tum" for objects landing
+ function tum(v=.05){const c=on&&ac();if(!c)return;const t=c.currentTime+.005,o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380;
+  o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(70,t+.16);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.22);
+  o.connect(lp).connect(g);send(g,(Math.random()-.5)*.6,.35);o.start(t);o.stop(t+.3)}
  const thr=(ms,fn)=>{let last=0;return(...a)=>{const n=performance.now();if(n-last>ms){last=n;fn(...a)}}};
+ const pick=(lo,hi)=>KEY[lo+Math.floor(Math.random()*(hi-lo+1))];
+ // continuous scroll "wind" that follows how fast people scroll
+ let ab=null;
+ function amb(){const c=ctx;if(!c||ab)return;const s=c.createBufferSource();s.buffer=M.nb;s.loop=true;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=220;f.Q.value=.4;
+  const b=c.createBiquadFilter();b.type='highpass';b.frequency.value=90;const g=c.createGain();g.gain.value=0;s.connect(b).connect(f).connect(g);g.connect(M.dry);const w=c.createGain();w.gain.value=.5;g.connect(w).connect(M.wet);s.start();ab={f,g}}
+ let ly=scrollY,lt=performance.now(),idle=0;
+ addEventListener('scroll',()=>{if(!on||!ctx||!ab)return;const n=performance.now(),dy=Math.abs(scrollY-ly),dt=Math.max(16,n-lt);ly=scrollY;lt=n;
+  const v=Math.min(1,dy/dt/3.5),t=ctx.currentTime;ab.g.gain.setTargetAtTime(.012+v*.05,t,.08);ab.f.frequency.setTargetAtTime(240+v*900,t,.12);
+  clearTimeout(idle);idle=setTimeout(()=>{if(ab){const t2=ctx.currentTime;ab.g.gain.setTargetAtTime(0,t2,.25);ab.f.frequency.setTargetAtTime(220,t2,.3)}},140)},{passive:true});
+ // sideways swipes on any scrolling strip or gallery: one swoosh per swipe, panned the way it moves
+ const sx=new WeakMap();
+ document.addEventListener('scroll',e=>{const el=e.target;if(!el||el===document||!el.scrollWidth||el.scrollWidth<=el.clientWidth+4||(el.classList&&el.classList.contains('rail')))return;
+  const st=sx.get(el)||{x:el.scrollLeft,busy:false,tm:0},d=el.scrollLeft-st.x;st.x=el.scrollLeft;
+  if(!st.busy&&Math.abs(d)>2){st.busy=true;S.swish(d>0?1:-1)}clearTimeout(st.tm);st.tm=setTimeout(()=>st.busy=false,320);sx.set(el,st)},{capture:true,passive:true});
+ // the guide line on the home page: a rising note for each step reached
+ const seen=new WeakSet();
+ function watchGuides(){document.querySelectorAll('.guide').forEach((gd,i)=>{if(seen.has(gd))return;seen.add(gd);new MutationObserver(()=>{if(!gd.classList.contains('wait')&&!gd.dataset.rang){gd.dataset.rang=1;S.step(i)}}).observe(gd,{attributes:true,attributeFilter:['class']})})}
+ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',watchGuides):watchGuides();
  const S={
-  click:()=>tone(1400,.03,'square',.04),
-  tap:()=>tone(900,.05,'sine',.1,600),
-  pop:()=>{tone(420,.09,'sine',.14,900)},
-  close:()=>tone(500,.1,'sine',.12,180),
-  whoosh:thr(120,()=>noise(.28,.09,400,2600,.8)),
-  swish:thr(400,()=>noise(.45,.035,300,1200,.5)),
-  paper:thr(120,()=>noise(.18,.07,2000,6000,.6)),
-  coin:()=>{tone(988,.08,'square',.06);tone(1319,.22,'square',.06,null,.08)},
-  blip:()=>tone(660,.05,'square',.05),
-  type:thr(35,()=>tone(1800+Math.random()*400,.015,'square',.025)),
-  print:()=>{for(let i=0;i<10;i++)tone(180+Math.random()*60,.03,'sawtooth',.035,null,i*.045)},
-  bubble:()=>{tone(600,.06,'sine',.12,1100);tone(900,.05,'sine',.06,1400,.05)},
-  thud:thr(70,(v=.5)=>tone(140,.12,'sine',Math.min(.18,.05+v*.15),60)),
-  chime:()=>{tone(784,.25,'sine',.08);tone(1175,.35,'sine',.06,null,.09)},
+  click:thr(50,()=>pluck(pick(3,5),.035,.35)),
+  tap:thr(50,()=>pluck(pick(4,6),.04,.45)),
+  pop:thr(80,()=>{pluck(587.33,.045,.5);pluck(880,.035,.7,.07,.2)}),
+  close:thr(80,()=>{pluck(659.25,.035,.45);pluck(440,.03,.6,.06,-.2)}),
+  whoosh:thr(160,()=>air(.5,260,1500,.08)),
+  swish:thr(220,(dir=1)=>air(.4,420,1900,.07,-.5*dir,.5*dir,1)),
+  paper:thr(160,()=>air(.24,900,2600,.045,0,0,1.2)),
+  coin:()=>{pluck(739.99,.04,.5);pluck(987.77,.04,.8,.08)},
+  blip:thr(60,()=>pluck(1174.66,.022,.3)),
+  type:thr(110,()=>pluck(pick(5,10),.012,.25,0,(Math.random()-.5)*.8)),
+  print:thr(400,()=>{air(.7,180,700,.03,0,0,.6);pluck(440,.02,.4,.55)}),
+  bubble:thr(80,()=>{pluck(880,.035,.45);pluck(1174.66,.025,.6,.06)}),
+  thud:thr(140,(v=.5)=>tum(Math.min(.06,.015+v*.045))),
+  chime:()=>{[587.33,739.99,880,1174.66].forEach((f,i)=>pluck(f,.03,1.2,i*.09,(i-1.5)*.2))},
+  step:(i=0)=>pluck(KEY[Math.min(KEY.length-1,3+i%8)],.03,.9),
   get on(){return on},
-  set(v){on=v;try{localStorage.setItem('ya-sfx',v?'on':'off')}catch(e){}if(v){ac();S.chime()}document.querySelectorAll('.sfx-btn').forEach(b=>{b.setAttribute('aria-pressed',v);b.textContent=v?'Sound on':'Sound off'})},
+  set(v){on=v;try{localStorage.setItem('ya-sfx',v?'on':'off')}catch(e){}if(v){ac();amb();S.chime()}else if(ab&&ctx){ab.g.gain.setTargetAtTime(0,ctx.currentTime,.1)}document.querySelectorAll('.sfx-btn').forEach(b=>{b.setAttribute('aria-pressed',v);b.textContent=v?'Sound on':'Sound off'})},
   button(style=''){const b=document.createElement('button');b.className='sfx-btn';b.type='button';b.setAttribute('aria-pressed',on);b.textContent=on?'Sound on':'Sound off';
    b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;font:600 14px/1 system-ui,sans-serif;padding:12px 14px;border-radius:99px;border:2px solid currentColor;cursor:pointer;min-height:44px;'+style;
-   b.onclick=()=>S.set(!on);document.body.append(b);return b}};
+   b.onclick=()=>S.set(!on);document.body.append(b);return b},
+  };
+ S._lab={build,setCtx:c=>{ctx=c;M=build(c)},amb};
  return S})();
 
 /* interactive embeds: tap a build's picture to open the live version */
